@@ -383,13 +383,13 @@ end
 
 Finally, you will need to add a keymap for the created function:
 
-Mapping:
+view.mapping:
 ```lua
 view = {
   mappings = {
     list = {
       { key = "<C-Space>", action = "tree actions", action_cb = tree_actions_menu }
-	  ---
+      ---
 ```
 
 or
@@ -397,9 +397,8 @@ or
 on_attach:
 ```lua
 on_attach = function(buffer)
-    vim.keymap.set("n", "<C-Space>", tree_actions_menu, { buffer = buffer, noremap = true, silent = true })
-	---
-  end,
-end
+  vim.keymap.set("n", "<C-Space>", tree_actions_menu, { buffer = buffer, noremap = true, silent = true })
+  ---
+end,
 ```
 
