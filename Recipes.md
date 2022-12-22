@@ -381,22 +381,25 @@ local function tree_actions_menu(node)
 end
 ```
 
-Finally, you will need to add a keymap for the created function.
+Finally, you will need to add a keymap for the created function:
 
+Mapping:
 ```lua
-require("nvim-tree").setup({
-	-- ... other nvim-tree configs
-	on_attach = function(buffer)
-			vim.keymap.set(
-				"n",
-				"<C-Space>",
-				tree_actions_menu,
-				{ buffer = buffer, noremap = true, silent = true }
-			)
-		end,
-	end
-})
+view = {
+  mappings = {
+    list = {
+      { key = "<C-Space>", action = "tree actions", action_cb = tree_actions_menu }
+	  ---
 ```
 
-Since the function receives the currently highlighted node, it is possible to create menu variations depending on it.
-It is also possible to integrate custom functionalities by passing them as callbacks. In the latter case, it could be useful to make use of `require("nvim-tree.utils").inject_node` and wrap your custom function to receive the node.
+or
+
+on_attach:
+```lua
+on_attach = function(buffer)
+    vim.keymap.set("n", "<C-Space>", tree_actions_menu, { buffer = buffer, noremap = true, silent = true })
+	---
+  end,
+end
+```
+
