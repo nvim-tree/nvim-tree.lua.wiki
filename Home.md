@@ -1,4 +1,4 @@
-Additions and changes are most gratefully appreciated.
+Additions and changes are most gratefully appreciated. This wiki may be directly edited by all.
 
 Show off your setup in [Showcases](./Showcases)
 
