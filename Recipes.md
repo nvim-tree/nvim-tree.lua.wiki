@@ -399,6 +399,5 @@ on_attach:
 on_attach = function(buffer)
   vim.keymap.set("n", "<C-Space>", tree_actions_menu, { buffer = buffer, noremap = true, silent = true })
   ---
-end,
 ```
 
