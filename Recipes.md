@@ -401,3 +401,24 @@ on_attach = function(buffer)
   ---
 ```
 
+# Change Root To Global Current Working Directory
+
+[@alex-courtis](https://github.com/alex-courtis)
+
+When not using `update_focused_file.update_root` the tree's current working directory may differ from the global.
+
+You can manually change the root to the global cwd:
+
+```lua
+  local function change_root_to_global_cwd()
+    local api = require("nvim-tree.api")
+    local global_cwd = vim.fn.getcwd(-1, -1)
+    api.tree.change_root(global_cwd)
+  end
+---
+      mappings = {
+        list = {
+          { key = "<C-C>", action = "global_cwd", action_cb = change_root_to_global_cwd },
+---
+```
+
