@@ -422,7 +422,11 @@ You can manually change the root to the global cwd:
 ---
 ```
 
-#Silently open a new tab
+# Silently open a new tab
+
+[@TroySigx](https://github.com/TroyCode3)
+
+Sometimes, we only want to open a tab, but don't want to jump to that tab immediately.
 
 ```lua
 local function open_tab_silent(node)
