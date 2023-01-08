@@ -448,6 +448,45 @@ require("nvim-tree").setup({
   }
 })
 ---
+```
+
+# Sorting files naturally (respecting numbers within files names)
+
+[@zer0-x](https://github.com/zer0-x)
+
+The current available sorting by name algorithm just sorts files names by comparing every character in them. This leads to a strange and undesirable arrangement when you have numbered files names, since it will sort numbers as any normal letter.
+
+For example files will be sorted as `1 foo`, `20 foo`, `3 foo` rather then `1 foo`, `3 foo`, `20 foo`. The code bellow should solve that.
+
 ```lua
+local function natural_cmp(left, right)
+	left = left.name:lower()
+	right = right.name:lower()
 
+	for i = 1, string.len(left), 1 do
+		local l = string.sub(left, i, -1)
+		local r = string.sub(right, i, -1)
 
+		if l == r then
+			return false
+		elseif type(tonumber(string.sub(l, 1, 1))) == "number" and type(tonumber(string.sub(r, 1, 1))) == "number" then
+			return tonumber(string.match(l, "^[0-9]+")) < tonumber(string.match(r, "^[0-9]+"))
+		elseif l[1] == r[1] then
+			goto continue
+		else
+			return l < r
+		end
+		::continue::
+	end
+end
+
+require("nvim-tree").setup({
+	sort_by = function(nodes)
+		table.sort(nodes, natural_cmp)
+	end,
+})
+```
+
+<sup> Related discussion: [#1896](https://github.com/nvim-tree/nvim-tree.lua/discussions/1896)</sup>
+
+<sup> References: [lifthrasiir/rust-natord/lib.rs#L142](https://github.com/lifthrasiir/rust-natord/blob/93e5f0ace208e73ddfaaa77ec1605584c8f22a14/lib.rs#L142), [lifthrasiir/rust-natord/lib.rs#L37](https://github.com/lifthrasiir/rust-natord/blob/93e5f0ace208e73ddfaaa77ec1605584c8f22a14/lib.rs#L37)</sup>
