@@ -490,3 +490,7 @@ require("nvim-tree").setup({
 <sup> Related discussion: [#1896](https://github.com/nvim-tree/nvim-tree.lua/discussions/1896)</sup>
 
 <sup> References: [lifthrasiir/rust-natord/lib.rs#L142](https://github.com/lifthrasiir/rust-natord/blob/93e5f0ace208e73ddfaaa77ec1605584c8f22a14/lib.rs#L142), [lifthrasiir/rust-natord/lib.rs#L37](https://github.com/lifthrasiir/rust-natord/blob/93e5f0ace208e73ddfaaa77ec1605584c8f22a14/lib.rs#L37)</sup>
+
+# LSP file operations
+[nvim-lsp-file-operations](https://github.com/antosha417/nvim-lsp-file-operations) is an extension to `nvim-tree.lua` that adds support for file operations using built-in [LSP support](https://neovim.io/doc/user/lsp.html). It automatically applies 
+any necessary workspace edits when performing file operations. So something like imports and package names would be fixed automatically when you rename or move files if your lsp server supports it.  
