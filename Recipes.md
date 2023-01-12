@@ -99,7 +99,7 @@ local lib = require("nvim-tree.lib")
 
 local git_add = function()
   local node = lib.get_node_at_cursor()
-  local gs = node.git_status
+  local gs = node.git_status.file
 
   -- If the file is untracked, unstaged or partially staged, we stage it
   if gs == "??" or gs == "MM" or gs == "AM" or gs == " M" then
