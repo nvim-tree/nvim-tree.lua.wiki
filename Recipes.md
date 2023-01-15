@@ -491,3 +491,13 @@ require("nvim-tree").setup({
 
 <sup> References: [lifthrasiir/rust-natord/lib.rs#L142](https://github.com/lifthrasiir/rust-natord/blob/93e5f0ace208e73ddfaaa77ec1605584c8f22a14/lib.rs#L142), [lifthrasiir/rust-natord/lib.rs#L37](https://github.com/lifthrasiir/rust-natord/blob/93e5f0ace208e73ddfaaa77ec1605584c8f22a14/lib.rs#L37)</sup>
 
+# Automatically open file upon creation
+
+[@magoz](https://github.com/magoz)
+
+```lua
+local api = require("nvim-tree.api")
+api.events.subscribe(api.events.Event.FileCreated, function(file)
+  vim.cmd("edit " .. file.fname)
+end)
+```
