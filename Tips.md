@@ -80,3 +80,9 @@ ignore_ft_on_setup = {
   "gitcommit",
 },
 ```
+
+# Fixing vertical split in windows terminal
+
+Windows terminal uses `ctrl-v` for paste which conflicts with the default mapping for vertical split in nvim-tree resulting in the following error: `Error executing lua: vim/_editor.lua:0: Vim:E21: Cannot make changes, 'modifiable' is off^@stack traceback:^@^I[C]: in function 'nvim_put'^@^Ivim/_editor.lua: in function <vim/_editor.lua:0>` when trying to perform a vertical split. This can be fixed by remapping paste in windows terminal.
+
+Go to Windows Terminal Settings -> Actions and then change the mapping for paste from `ctrl-v` to `ctrl-shift-v`.
