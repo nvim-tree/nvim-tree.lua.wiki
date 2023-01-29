@@ -107,9 +107,9 @@ A [No Name] new:
 
 `data.file == "" and vim.bo[data.buf].buftype == ""`
 
-# Legacy
+# Legacy Migration
 
-The following legacy options, soon to be removed, defined behaviour to open nvim-tree when setup was called:
+The following legacy options, soon to be removed, defined behaviour to open nvim-tree when setup was called. Please remove these options.
 
 ```help
 *nvim-tree.open_on_setup*
