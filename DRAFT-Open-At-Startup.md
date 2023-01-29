@@ -17,8 +17,11 @@ vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree })
 ```
 
 The `VimEnter` callback will be passed a table with the following pertinent data:
+
 `buf` the buffer number of the currently focused buffer
+
 `file` the name of the buffer
+
 `event` always `VimEnter`
 
 ## Always Open nvim-tree
@@ -85,18 +88,23 @@ end
 Following are some tests that can help you make your decisions:
 
 An actual, real file on the disk:
+
 `vim.fn.filereadable(data.file) == 1`
 
 A directory:
+
 `vim.fn.isdirectory(data.file) == 1`
 
-The &buftype:
+&buftype:
+
 `vim.bo[data.buf].buftype`
 
-The &filetype:
+&filetype:
+
 `vim.bo[data.buf].ft`
 
 A [No Name] new:
+
 `data.file == "" and vim.bo[data.buf].buftype == ""`
 
 # Legacy
@@ -143,6 +151,11 @@ local function open_nvim_tree(data)
     return
   end
 
+  -- change to the directory
+  if directory then
+    vim.cmd.cd(data.file)
+  end
+
   -- open the tree
   require("nvim-tree.api").tree.open()
 end
@@ -169,7 +182,7 @@ local function open_nvim_tree(data)
 end
 ```
 
-## open_on_setup_file, ignore_ft_on_setup
+## open_on_setup_file and ignore_ft_on_setup
 
 ```lua
 local function open_nvim_tree(data)
@@ -206,8 +219,8 @@ end
 ```lua
 local function open_nvim_tree()
 
-	-- always open the tree
-	require("nvim-tree.api").tree.open()
+    -- always open the tree
+    require("nvim-tree.api").tree.open()
 end
 ```
 
