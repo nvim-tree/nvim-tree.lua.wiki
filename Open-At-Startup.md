@@ -53,8 +53,8 @@ local function open_nvim_tree(data)
     return
   end
 
-  -- open the tree
-  require("nvim-tree.api").tree.open()
+  -- open the tree but don't focus it
+  require("nvim-tree.api").tree.toggle({ focus = false })
 
   -- find the file if it exists
   require("nvim-tree.api").tree.find_file(data.file)
@@ -181,8 +181,8 @@ local function open_nvim_tree(data)
     return
   end
 
-  -- open the tree
-  require("nvim-tree.api").tree.open()
+  -- open the tree but don't focus it
+  require("nvim-tree.api").tree.toggle({ focus = false })
 end
 ```
 
@@ -213,8 +213,8 @@ local function open_nvim_tree(data)
     return
   end
 
-  -- open the tree
-  require("nvim-tree.api").tree.open()
+  -- open the tree but don't focus it
+  require("nvim-tree.api").tree.toggle({ focus = false })
 end
 ```
 
