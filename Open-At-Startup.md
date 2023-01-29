@@ -8,6 +8,10 @@ Behaviour at startup is also a quite personal choice, with no means to provide m
 
 Hence we now leave it to you, the power user, to configure your startup behaviour.
 
+Please open a [Discussion](https://github.com/nvim-tree/nvim-tree.lua/discussions) if you have any questions, issues or concerns.
+
+Additional Recipes would be gratefully appreciated - please edit this page!
+
 # Recipes
 
 The `VimEnter` event should be used for the startup functionality: nvim-tree setup will have been called and other plugins will have started. It's the best time for you to define the behaviour you desire.
