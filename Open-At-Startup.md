@@ -8,6 +8,8 @@ Behaviour at startup is also a quite personal choice, with no means to provide m
 
 Hence we now leave it to you, the power user, to configure your startup behaviour.
 
+Open-on-startup was handled via the deprecated options: `open_on_setup`, `open_on_setup_file`, `ignore_ft_on_setup` and `ignore_buffer_on_setup`. Please remove those options from your configuration.
+
 Please open a [Discussion](https://github.com/nvim-tree/nvim-tree.lua/discussions) if you have any questions, issues or concerns.
 
 Additional Recipes would be gratefully appreciated - please edit this page!
