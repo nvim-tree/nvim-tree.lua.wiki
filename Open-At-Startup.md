@@ -64,6 +64,7 @@ end
 ```
 
 ## Open For Directories And Change Neovim's Directory
+
 Current window:
 
 ```lua
@@ -108,6 +109,37 @@ local function open_nvim_tree(data)
   -- open the tree
   require("nvim-tree.api").tree.open()
 end
+```
+
+# Useful API
+
+Useful API for startup. See `:help nvim-tree-api` for full details.
+
+```lua
+require("nvim-tree.api").tree.toggle({
+	path = nil,
+	current_window = false,
+	find_file = false,
+	update_root = false,
+	focus = true,
+})
+```
+
+```lua
+require("nvim-tree.api").tree.change_root("/some/path")
+```
+
+```lua
+require("nvim-tree.api").tree.focus()
+```
+
+```lua
+require("nvim-tree.api").tree.open({
+	path = nil,
+	current_window = false,
+	find_file = false,
+	update_root = false,
+})
 ```
 
 # Useful Tests
