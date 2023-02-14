@@ -572,6 +572,4 @@ require('nvim-tree').setup {
         }
     }
 }
-
 ```
-If its useful to others maybe we should add it to the wiki?
