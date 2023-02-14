@@ -537,3 +537,41 @@ require"nvim-tree".setup {
 Going up a dir is bound to `-` by default in nvim-tree which is identical to vinegar, no change is needed here.
 
 You'll also need to set `nvim-tree.hijack_netrw` to `true` during setup. A good functionality to enable is `nvim-tree.hijack_directories`
+
+# NERDTree Style Copy File To
+
+[@mangelozzi](https://www.github.com/mangelozzi)
+
+The NERDTree way of copying files works like this:
+1. Select the node in the tree
+2. Activate copy file to
+3. Edit the path to be the destination path of the copied file, you can use file completion to to aid entering in the new path.
+4. It copies the file to the new path, and creates any parent dirs as required.
+
+Below the `copy_file_to` function is bound to `c`, if you wish to use it in additional to the existing `c` function, you will have to map it to some other hotkey
+
+```lua
+local function copy_file_to(node)
+    local file_src = node['absolute_path']
+    -- The args of input are {prompt}, {default}, {completion}
+    -- Read in the new file path using the existing file's path as the baseline.
+    local file_out = vim.fn.input("COPY TO: ", file_src, "file")
+    -- Create any parent dirs as required
+    local dir = vim.fn.fnamemodify(file_out, ":h")
+    vim.fn.system { 'mkdir', '-p', dir }
+    -- Copy the file
+    vim.fn.system { 'cp', file_src, file_out }
+end
+
+require('nvim-tree').setup {
+    view = {
+        mappings = {
+            list = {
+                { key = "c", action = "copy_file_to", action_cb = copy_file_to },
+            }
+        }
+    }
+}
+
+```
+If its useful to others maybe we should add it to the wiki?
