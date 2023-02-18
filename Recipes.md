@@ -575,11 +575,11 @@ require('nvim-tree').setup {
 ```
 
 
-# Show dynamic popup
+# Show dynamic actions popup
 [@JoseConseco](https://github.com/JoseConseco)
 
-Show dynamic Hydra popup with file actions when NvimTree window is focused
-Grab [hydra.nvim](https://github.com/anuvyklack/hydra.nvim) - it will draw popup panel and execute custom user defined commands. 
+Show dynamic Hydra popup with file actions that user can perform on files, when NvimTree window is focused.
+Requires [hydra.nvim](https://github.com/anuvyklack/hydra.nvim) - this plugin can draw menu popups and execute custom, user defined, commands. 
 [nvim-tree_hydra.webm](https://user-images.githubusercontent.com/13521338/219655264-2c9b650b-95b4-4fe9-85a9-73196b8c1b02.webm)
 
 
