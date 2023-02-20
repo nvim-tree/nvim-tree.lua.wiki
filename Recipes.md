@@ -540,7 +540,7 @@ You'll also need to set `nvim-tree.hijack_netrw` to `true` during setup. A good 
 
 # NERDTree Style Copy File To
 
-[@mangelozzi](https://www.github.com/mangelozzi)
+[@mangelozzi nvim-tree config](https://github.com/mangelozzi/dotfiles/blob/master/.config/nvim/after/plugin/nvim-tree.lua)
 
 The NERDTree way of copying files works like this:
 1. Select the node in the tree
@@ -560,7 +560,7 @@ local function copy_file_to(node)
     local dir = vim.fn.fnamemodify(file_out, ":h")
     vim.fn.system { 'mkdir', '-p', dir }
     -- Copy the file
-    vim.fn.system { 'cp', file_src, file_out }
+    vim.fn.system { 'cp', '-R', file_src, file_out }
 end
 
 require('nvim-tree').setup {
