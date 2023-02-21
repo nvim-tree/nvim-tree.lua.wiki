@@ -156,3 +156,10 @@ local on_attach = function(bufnr)
 
 end
 ```
+
+Add `on_attach` key to your `setup` call:
+```lua
+require("nvim-tree").setup({
+  on_attach = on_attach,
+})
+```
