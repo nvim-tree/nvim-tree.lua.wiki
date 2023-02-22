@@ -471,12 +471,9 @@ local function natural_cmp(left, right)
 			return false
 		elseif type(tonumber(string.sub(l, 1, 1))) == "number" and type(tonumber(string.sub(r, 1, 1))) == "number" then
 			return tonumber(string.match(l, "^[0-9]+")) < tonumber(string.match(r, "^[0-9]+"))
-		elseif l[1] == r[1] then
-			goto continue
 		else
 			return l < r
 		end
-		::continue::
 	end
 end
 
