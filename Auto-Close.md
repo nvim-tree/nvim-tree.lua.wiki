@@ -148,4 +148,11 @@ map("n", "<Leader>x", function()
 end, { noremap = true, silent = true })
 
 ```
+# [@EliasA5](https://github.com/EliasA5)
+A simple solution that uses the QuitPre event:
 
+```lua
+vim.api.nvim_create_autocmd({"QuitPre"}, {
+    callback = function() vim.cmd("NvimTreeClose") end,
+})
+```
