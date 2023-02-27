@@ -1,5 +1,3 @@
-These changes are not yet live: [#1579](https://github.com/nvim-tree/nvim-tree.lua/pull/1579), please disregard.
-
 ## New: The `on_attach` Function
 
 This function runs when the nvim-tree buffer is created.
