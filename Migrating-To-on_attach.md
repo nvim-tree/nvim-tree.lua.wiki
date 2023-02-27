@@ -25,8 +25,8 @@ Generate an `on_attach` function based on your existing `view.mappings` and `rem
 1. Run `:NvimTreeGenerateOnAttach` to create and open `/tmp/my_on_attach.lua`
 1. Add that function to your setup lua.
 1. Set `on_attach = on_attach,` in your configuration.
-1. (Optional) Insert the contents of your custom functions at `-- your code goes here`
-1. (Optional) Remove redundant `view.mappings` and `remove_keymaps`
+1. Insert the contents of your custom functions at `-- your code goes here`
+1. Remove redundant `view.mappings` and `remove_keymaps` from your configuration
 
 ### Example
 
@@ -70,7 +70,7 @@ require("nvim-tree").setup({
 })
 ```
 
-Add the generated `on_attach` function beforehand:
+Add the generated function beforehand. Don't forget to require api:
 ```lua
 --
 -- This function has been generated from your
