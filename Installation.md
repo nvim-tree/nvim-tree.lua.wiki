@@ -25,7 +25,6 @@ use {
   requires = {
     'nvim-tree/nvim-web-devicons', -- optional
   },
-  tag = 'nightly' -- optional, updated every week. (see issue #1193)
 }
 ```
 
