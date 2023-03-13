@@ -1,3 +1,16 @@
+# "Clean Room" Replication
+
+Other plugins or automation may be interfering with nvim-tree.
+
+It can be very useful to attempt to replicate an issue with a minimal configuration with nvim-tree only, using defaults.
+
+1. Download [nvt-min.lua](https://raw.githubusercontent.com/nvim-tree/nvim-tree.lua/master/.github/ISSUE_TEMPLATE/nvt-min.lua) to `/tmp`
+1. Run neovim with `nvim -nu /tmp/nvt-min.lua`
+1. Add nvim-tree configuration to `setup` to replicate the issue
+1. Add other plugins and automation as needed to replicate
+
+When raising a bug, please include the contents of your modified `nvt-min.lua`
+
 # Diagnostic Logging
 
 You may enable diagnostic logging to nvim's cache standard-path. See `:help nvim-tree.log` and `:help standard-path`.
