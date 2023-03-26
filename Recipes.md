@@ -680,3 +680,31 @@ vim.api.nvim_create_autocmd({ 'BufEnter' }, {
 ```
 
 This autocmd will check whether nvim-tree is open when the session is restored and refresh it.
+
+# Got to last hidden buffer when deleting a buffer
+
+[@mikehaertl](https://github.com/mikehaertl)
+
+Withouth nvim-tree when a buffer is deleted with [:bdelete](https://neovim.io/doc/user/windows.html#%3Abdelete) neovim goes to the most recent entry in the jump list that points into a loaded buffer (i.e. some hidden buffer). When nvim-tree is open you end up with a single window with nvim-tree instead. The following script tries to fix this.
+
+```lua
+vim.api.nvim_create_autocmd("BufEnter", {
+  nested = true,
+  callback = function()
+    -- Only 1 window with nvim-tree left: we probably closed a file buffer
+    if #vim.api.nvim_list_wins() == 1 and require("nvim-tree.utils").is_nvim_tree_buf() then
+      local api = require('nvim-tree.api')
+      -- Required to let the close event complete. An error is thrown without this.
+      vim.defer_fn(function()
+        -- close nvim-tree: will go to the last hidden buffer used before closing
+        api.tree.toggle({find_file = true, focus = true})
+        -- re-open nivm-tree
+        api.tree.toggle({find_file = true, focus = true})
+        -- nvim-tree is still the active window. Go to the previous window.
+        vim.cmd("wincmd p")
+      end, 0)
+    end
+  end
+})
+```
+
