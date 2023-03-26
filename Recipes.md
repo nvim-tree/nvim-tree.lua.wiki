@@ -681,7 +681,7 @@ vim.api.nvim_create_autocmd({ 'BufEnter' }, {
 
 This autocmd will check whether nvim-tree is open when the session is restored and refresh it.
 
-# Got to last hidden buffer when deleting a buffer
+# Go to last used hidden buffer when deleting a buffer
 
 [@mikehaertl](https://github.com/mikehaertl)
 
