@@ -11,6 +11,12 @@ It can be very useful to attempt to replicate an issue with a minimal configurat
 
 When raising a bug, please include the contents of your modified `nvt-min.lua`
 
+# Troublesome Plugins
+
+You may experience an issue with your full configuration and plugins that cannot be reproduced in a clean room.
+
+You can use binary search method to find the culprit quickly: disable half of your plugins and rerun reproduction steps. If you can reproduce still it means that one of active plugins causes the issue. Then disable half of remaining plugins and try again.
+
 # Diagnostic Logging
 
 You may enable diagnostic logging to nvim's cache standard-path. See `:help nvim-tree.log` and `:help standard-path`.
