@@ -14,10 +14,10 @@ require("nvim-tree.view").View.winopts.MY_OPTION = MY_OPTION_VALUE
 
 # Toggle Tree Without Focusing Explorer
 
-`toggle` has a second parameter which allows to toggle without focusing the explorer, see `:help nvim-tree.api.tree`
+`toggle()` takes table as an argument, `focus` key (`boolean`, `true` by default), controls whether explorer should be focused after opening, see `:help nvim-tree.api.tree.toggle()`
 
 ```lua
-require("nvim-tree.api").tree.toggle(false, true)
+require("nvim-tree.api").tree.toggle({focus=false})
 ```
 
 # Vinegar
