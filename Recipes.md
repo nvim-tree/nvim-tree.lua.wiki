@@ -387,24 +387,9 @@ local function tree_actions_menu(node)
 end
 ```
 
-Finally, you will need to add a keymap for the created function:
-
-view.mapping:
+Add a keymap for the created function in your `on_attach`:
 ```lua
-view = {
-  mappings = {
-    list = {
-      { key = "<C-Space>", action = "tree actions", action_cb = tree_actions_menu }
-      ---
-```
-
-or
-
-on_attach:
-```lua
-on_attach = function(buffer)
-  vim.keymap.set("n", "<C-Space>", tree_actions_menu, { buffer = buffer, noremap = true, silent = true })
-  ---
+vim.keymap.set("n", "<C-Space>", tree_actions_menu, { buffer = buffer, noremap = true, silent = true })
 ```
 
 # Change Root To Global Current Working Directory
