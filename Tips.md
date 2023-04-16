@@ -12,14 +12,6 @@ You can update tree local window options for the tree by setting
 require("nvim-tree.view").View.winopts.MY_OPTION = MY_OPTION_VALUE
 ```
 
-# Toggle Tree Without Focusing Explorer
-
-`toggle()` takes table as an argument, `focus` key (`boolean`, `true` by default), controls whether explorer should be focused after opening, see `:help nvim-tree.api.tree.toggle()`
-
-```lua
-require("nvim-tree.api").tree.toggle({focus=false})
-```
-
 # Open On The Left
 
 If you `:set nosplitright`, the files will open on the left side of the tree, placing the tree window in the right side of the file you opened.
