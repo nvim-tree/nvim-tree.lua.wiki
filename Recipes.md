@@ -104,16 +104,12 @@ local git_add = function()
 
   lib.refresh_tree()
 end
+```
 
-require("nvim-tree").setup {
-  view = {
-    mappings = {
-      list = {
-        { key = "ga", action = "git_add", action_cb = git_add },
-      }
-    },
-  }
-}
+Define a mapping as per `:help nvim-tree-mappings`
+
+```lua
+vim.keymap.set('n', 'ga', git_add, opts('Git Add'))
 ```
 
 If you target a file or directory in the tree and press `ga`, it will be git staged. If it's already staged, it will instead be unstaged.
