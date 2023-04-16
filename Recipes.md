@@ -175,25 +175,13 @@ end
 return M
 ```
 
-And then to use it, add something like this depending on your configuration structure
+Define mappings as per `:help nvim-tree-mappings`
 
 ```lua
-local function custom_callback(callback_name)
-    return string.format(":lua require('treeutils').%s()<CR>", callback_name)
-end
+local treeutils = require("treeutils")
 
--- this is passed in the call to setup
-
-require 'nvim-tree'.setup {
-    view = {
-        mappings = {
-            list = {
-              { key = "<c-f>", cb = custom_callback "launch_find_files" },
-              { key = "<c-g>", cb = custom_callback "launch_live_grep" },
-            }
-        }
-    }
-}
+vim.keymap.set('n', '<c-f>', treeutils.launch_find_files, opts('Launch Find Files'))
+vim.keymap.set('n', '<c-g>', treeutils.launch_live_grep,  opts('Launch Live Grep'))
 ```
 
 # Filter Directories With Live Filter
