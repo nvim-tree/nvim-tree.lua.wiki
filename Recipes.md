@@ -398,18 +398,12 @@ local function open_tab_silent(node)
   vim.cmd.tabprev()
 
 end
----
-require("nvim-tree").setup({
-  disable_netrw = false,
-  view = {
-    mappings = {
-      list = {
-        { key = "T", action = "open_tab_silent", action_cb = open_tab_silent },
-      },
-    }
-  }
-})
----
+```
+
+Define a mapping as per `:help nvim-tree-mappings`
+
+```lua
+vim.keymap.set('n', 'T', open_tab_silent, opts('Open Tab Silent'))
 ```
 
 # Sorting files naturally (respecting numbers within files names)
