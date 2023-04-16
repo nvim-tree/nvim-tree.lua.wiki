@@ -20,10 +20,6 @@ require("nvim-tree.view").View.winopts.MY_OPTION = MY_OPTION_VALUE
 require("nvim-tree.api").tree.toggle({focus=false})
 ```
 
-# Vinegar
-
-You can allow nvim-tree to behave like vinegar: `:help nvim-tree-vinegar`
-
 # Open On The Left
 
 If you `:set nosplitright`, the files will open on the left side of the tree, placing the tree window in the right side of the file you opened.
