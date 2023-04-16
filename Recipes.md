@@ -106,8 +106,6 @@ local git_add = function()
 end
 ```
 
-Define a mapping as per `:help nvim-tree-mappings`
-
 ```lua
 vim.keymap.set('n', 'ga', git_add, opts('Git Add'))
 ```
@@ -174,8 +172,6 @@ end
 
 return M
 ```
-
-Define mappings as per `:help nvim-tree-mappings`
 
 ```lua
 local treeutils = require("treeutils")
@@ -357,7 +353,6 @@ local function tree_actions_menu(node)
 end
 ```
 
-Add a keymap for the created function in your `on_attach`:
 ```lua
 vim.keymap.set("n", "<C-Space>", tree_actions_menu, { buffer = buffer, noremap = true, silent = true })
 ```
@@ -378,8 +373,6 @@ local function change_root_to_global_cwd()
 end
 ```
 
-Define a mapping as per `:help nvim-tree-mappings`
-
 ```lua
 vim.keymap.set('n', '<C-c>', change_root_to_global_cwd, opts('Change Root To Global CWD'))
 ```
@@ -399,8 +392,6 @@ local function open_tab_silent(node)
 
 end
 ```
-
-Define a mapping as per `:help nvim-tree-mappings`
 
 ```lua
 vim.keymap.set('n', 'T', open_tab_silent, opts('Open Tab Silent'))
@@ -519,8 +510,6 @@ local function copy_file_to(node)
     vim.fn.system { 'cp', '-R', file_src, file_out }
 end
 ```
-
-Define a mapping as per `:help nvim-tree-mappings`
 
 ```lua
 vim.keymap.set('n', 'c', copy_file_to, opts('Copy File To'))
@@ -690,8 +679,6 @@ require("nvim-tree").setup({
   ---
 })
 ```
-
-Define a mapping as per `:help nvim-tree-mappings`
 
 ```lua
 vim.keymap.set('n', 'T', cycle_sort, opts('Cycle Sort'))
