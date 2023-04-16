@@ -523,18 +523,13 @@ local function copy_file_to(node)
     -- Copy the file
     vim.fn.system { 'cp', '-R', file_src, file_out }
 end
-
-require('nvim-tree').setup {
-    view = {
-        mappings = {
-            list = {
-                { key = "c", action = "copy_file_to", action_cb = copy_file_to },
-            }
-        }
-    }
-}
 ```
 
+Define a mapping as per `:help nvim-tree-mappings`
+
+```lua
+vim.keymap.set('n', 'c', copy_file_to, opts('Copy File To'))
+```
 
 # Show dynamic actions popup
 [@JoseConseco](https://github.com/JoseConseco)
