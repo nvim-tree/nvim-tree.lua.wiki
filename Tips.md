@@ -44,43 +44,6 @@ To disable the display of icons see `:help nvim-tree.renderer.icons.show`
 
 Eagerly disable Netrw: `:help nvim-tree.disable_netrw`
 
-# Open vim-startify along with nvim-tree.lua on startup/setup
-
-
-If you are using `init.lua`:
-```lua
-require("nvim-tree").setup{
-  open_on_setup = true,
-  ignore_buffer_on_setup = true,
-}
-```
-
-If you are using `init.vim`:
-```vim
-lua << EOF
-require("nvim-tree").setup{
-  open_on_setup = true,
-  ignore_buffer_on_setup = true,
-}
-EOF
-```
-
-Why this? Because, only `open_on_setup = true,` opens nvim-tree.lua on startup but doesn't open vim-startify
-
-While `open_on_setup = true,` **&** `ignore_buffer_on_setup = true,` opens vim-startify along with nvim-tree.lua and puts the cursor in the vim-startify window
-
-# Don't Open nvim-tree When Creating Git Commit Message
-
-Opening nvim-tree on setup adds little value when executing `git commit ...` and can be annoying when using `update_focused_file`. Stop it:
-
-```lua
-open_on_setup = true,
-open_on_setup_file = true,
-ignore_ft_on_setup = {
-  "gitcommit",
-},
-```
-
 # Fixing vertical split in windows terminal
 
 Windows terminal uses `ctrl-v` for paste which conflicts with the default mapping for vertical split in nvim-tree resulting in the following error: `Error executing lua: vim/_editor.lua:0: Vim:E21: Cannot make changes, 'modifiable' is off^@stack traceback:^@^I[C]: in function 'nvim_put'^@^Ivim/_editor.lua: in function <vim/_editor.lua:0>` when trying to perform a vertical split. This can be fixed by remapping paste in windows terminal.

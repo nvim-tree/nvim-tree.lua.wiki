@@ -243,7 +243,7 @@ end
 ```lua
 local function open_nvim_tree(data)
   local IGNORED_FT = {
-    "markdown",
+    "gitcommit",
   }
 
   -- buffer is a real file on the disk
