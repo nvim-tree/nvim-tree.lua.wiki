@@ -489,16 +489,10 @@ end
 
 Use the `edit_in_place` action to edit files. It's bound to `<C-e>` by default, vinegar uses `<CR>`. You can override this with:
 
+Use the `edit_in_place` action to edit files. It's bound to `<C-e>` by default, vinegar uses `<CR>`. You can override this in your on_attach with:
+
 ```lua
-require"nvim-tree".setup {
-  view = {
-    mappings = {
-      list = {
-        { key = "<CR>", action = "edit_in_place" }
-      }
-    }
-  }
-}
+vim.keymap.set('n', '<CR>', api.node.open.replace_tree_buffer, opts('Open: In Place'))
 ```
 
 Going up a dir is bound to `-` by default in nvim-tree which is identical to vinegar, no change is needed here.
