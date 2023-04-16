@@ -11,36 +11,22 @@ Hotkeys that keep your fingers using <kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd>, <
  
 In particular, <kbd>L</kbd> is quite nice for opening a few files in quick succession without losing focus of the tree while using <kbd>l</kbd> for just editing a file in the current buffer.
 
-To do so, you'll want to add some mappings with your own `action_cb`:
+To do so, you'll want to add some global and nvim-tree mappings:
 ```lua
-local config = {
-    view = {
-        mappings = {
-            custom_only = false,
-            list = {
-                { key = "l", action = "edit", action_cb = edit_or_open },
-                { key = "L", action = "vsplit_preview", action_cb = vsplit_preview },
-                { key = "h", action = "close_node" },
-                { key = "H", action = "collapse_all", action_cb = collapse_all }
-            }
-        },
-    },
-    actions = {
-        open_file = {
-            quit_on_open = false
-        }
-    }
-}
+-- global
+vim.api.nvim_set_keymap("n", "<C-h>", ":NvimTreeToggle<cr>", {silent = true, noremap = true})
 
-vim.api.nvim_set_keymap("n", "<C-h>", ":NvimTreeToggle<cr>" ,{silent = true, noremap = true})
-require('nvim-tree').setup(config)
+-- on_attach
+vim.keymap.set('n', 'l', edit_or_open,   opts('Edit Or Open'))
+vim.keymap.set('n', 'L', vsplit_preview, opts('Vsplit Preview'))
+vim.keymap.set('n', 'h', api.tree.close, opts('Close'))
+vim.keymap.set('n', 'H', collapse_all,   opts('Collapse All'))
 ```
 
 You'll also need to define these callbacks that `nvim-tree` will use, they'll need to be defined above the snippet above:
 ```lua
 local lib = require("nvim-tree.lib")
 local view = require("nvim-tree.view")
-
 
 local function collapse_all()
     require("nvim-tree.actions.tree-modifiers.collapse-all").fn()
