@@ -714,3 +714,46 @@ vim.api.nvim_create_autocmd("BufEnter", {
 })
 ```
 
+# Cycle Sort Methods
+
+[@alex-courtis](https://github.com/alex-courtis)
+
+Predefined sorts may be cycled. See `:help nvim-tree.sort_by`
+
+```lua
+local SORT_METHODS = {
+  "name",
+  "case_sensitive",
+  "modification_time",
+  "extension",
+}
+local sort_current = 1
+
+local cycle_sort = function()
+  if sort_current >= #SORT_METHODS then
+    sort_current = 1
+  else
+    sort_current = sort_current + 1
+  end
+  api.tree.reload()
+end
+
+local sort_by = function()
+  return SORT_METHODS[sort_current]
+end
+```
+
+Define your `sort_by` in your configuration:
+
+```lua
+require("nvim-tree").setup({
+  sort_by = sort_by,
+  ---
+})
+```
+
+Define a mapping as per `:help nvim-tree-mappings`
+
+```lua
+vim.keymap.set('n', 'T', cycle_sort, opts('Cycle Sort'))
+```
