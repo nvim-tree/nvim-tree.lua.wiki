@@ -185,7 +185,8 @@ By default, opening a file in a new tab leaves NvimTree_1 as the text in the tab
 
 ```lua
 local swap_then_open_tab = function()
-	local node = require('nvim-tree.lib').get_node_at_cursor()
+	local api = require("nvim-tree.api")
+	local node = api.tree.get_node_under_cursor()
 	vim.cmd("wincmd l")
 	require('nvim-tree.api').node.open.tab(node)
 end
