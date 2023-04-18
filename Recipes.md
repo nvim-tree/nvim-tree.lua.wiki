@@ -65,10 +65,10 @@ end
 You can stage and unstage files directly in the tree view with this config:
 
 ```lua
-local lib = require("nvim-tree.lib")
+local api = require("nvim-tree.api")
 
 local git_add = function()
-  local node = lib.get_node_at_cursor()
+  local node = api.tree.get_node_under_cursor()
   local gs = node.git_status.file
 
   -- If the current node is a directory get children status
@@ -86,7 +86,7 @@ local git_add = function()
     vim.cmd("silent !git restore --staged " .. node.absolute_path)
   end
 
-  lib.refresh_tree()
+  api.tree.reload()
 end
 ```
 
