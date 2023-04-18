@@ -188,7 +188,7 @@ local swap_then_open_tab = function()
 	local api = require("nvim-tree.api")
 	local node = api.tree.get_node_under_cursor()
 	vim.cmd("wincmd l")
-	require('nvim-tree.api').node.open.tab(node)
+	api.node.open.tab(node)
 end
 -- { key = "t", action = "swap_then_open_tab", action_cb = swap_then_open_tab },
 ```
@@ -440,31 +440,27 @@ end)
 
 nvim-tree can behave like vinegar. To allow this, you will need to configure it in a specific way:
 
-Use `require"nvim-tree".open_replacing_current_buffer()` instead of the default open command. You can easily implement a toggle using this too:
+Use `api.node.open.replace_tree_buffer` instead of the default open command. You can easily implement a toggle:
 
 ```lua
 local function toggle_replace()
-  local view = require"nvim-tree.view"
-  local api = require"nvim-tree.api"
+  local view = require("nvim-tree.view")
+  local api = require("nvim-tree.api")
   if view.is_visible() then
     api.tree.close()
   else
-    require"nvim-tree".open_replacing_current_buffer()
+    api.node.open.replace_tree_buffer()
   end
 end
 ```
 
-Use the `edit_in_place` action to edit files. It's bound to `<C-e>` by default, vinegar uses `<CR>`. You can override this with:
-
-Use the `edit_in_place` action to edit files. It's bound to `<C-e>` by default, vinegar uses `<CR>`. You can override this in your on_attach with:
+Use "Open: In Place" to edit files. It's bound to `<C-e>` by default, vinegar uses `<CR>`. You can override this:
 
 ```lua
 vim.keymap.set('n', '<CR>', api.node.open.replace_tree_buffer, opts('Open: In Place'))
 ```
 
 Going up a dir is bound to `-` by default in nvim-tree which is identical to vinegar, no change is needed here.
-
-You'll also need to set `nvim-tree.hijack_netrw` to `true` during setup. A good functionality to enable is `nvim-tree.hijack_directories`
 
 # NERDTree Style Copy File To
 
