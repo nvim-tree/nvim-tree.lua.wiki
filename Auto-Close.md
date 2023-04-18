@@ -23,9 +23,9 @@ vim.api.nvim_create_autocmd("BufEnter", {
 })
 ```
 
-It will likely fail for most complex nvim setups. Consider this a starting point.
+It doesn't work if Nvim-tree window is the first and only window at startup (e.g. if you run `nvim a/directory`). Also, it will likely fail for most complex nvim setups. Consider this a starting point.
 
-You could adopt the complete solutions developed by users.
+You could adopt below solutions developed by users.
 
 # [@rwblokzijl](https://www.github.com/rwblokzijl)
 
