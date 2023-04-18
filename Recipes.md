@@ -444,9 +444,8 @@ Use `api.node.open.replace_tree_buffer` instead of the default open command. You
 
 ```lua
 local function toggle_replace()
-  local view = require("nvim-tree.view")
   local api = require("nvim-tree.api")
-  if view.is_visible() then
+  if api.tree.is_visible() then
     api.tree.close()
   else
     api.node.open.replace_tree_buffer()
@@ -579,11 +578,9 @@ There is currently an issue with restoring nvim-tree fully when using rmagatti/a
 vim.api.nvim_create_autocmd({ 'BufEnter' }, {
   pattern = 'NvimTree*',
   callback = function()
-    local view = require('nvim-tree.view')
-    local is_visible = view.is_visible()
-
     local api = require('nvim-tree.api')
-    if not is_visible then
+
+    if not api.tree.is_visible() then
       api.tree.open()
     end
   end,
@@ -602,9 +599,10 @@ Withouth nvim-tree when a buffer in a single window is deleted with [:bdelete](h
 vim.api.nvim_create_autocmd("BufEnter", {
   nested = true,
   callback = function()
+    local api = require('nvim-tree.api')
+
     -- Only 1 window with nvim-tree left: we probably closed a file buffer
-    if #vim.api.nvim_list_wins() == 1 and require("nvim-tree.utils").is_nvim_tree_buf() then
-      local api = require('nvim-tree.api')
+    if #vim.api.nvim_list_wins() == 1 and api.tree.is_tree_buf() then
       -- Required to let the close event complete. An error is thrown without this.
       vim.defer_fn(function()
         -- close nvim-tree: will go to the last hidden buffer used before closing
