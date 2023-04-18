@@ -17,60 +17,45 @@ To do so, you'll want to add some global and nvim-tree mappings:
 vim.api.nvim_set_keymap("n", "<C-h>", ":NvimTreeToggle<cr>", {silent = true, noremap = true})
 
 -- on_attach
-vim.keymap.set('n', 'l', edit_or_open,   opts('Edit Or Open'))
-vim.keymap.set('n', 'L', vsplit_preview, opts('Vsplit Preview'))
-vim.keymap.set('n', 'h', api.tree.close, opts('Close'))
-vim.keymap.set('n', 'H', collapse_all,   opts('Collapse All'))
+vim.keymap.set("n", "l", edit_or_open,          opts("Edit Or Open"))
+vim.keymap.set("n", "L", vsplit_preview,        opts("Vsplit Preview"))
+vim.keymap.set("n", "h", api.tree.close,        opts("Close"))
+vim.keymap.set("n", "H", api.tree.collapse_all, opts("Collapse All"))
 ```
 
 You'll also need to define these callbacks that `nvim-tree` will use, they'll need to be defined above the snippet above:
 ```lua
-local lib = require("nvim-tree.lib")
+local api = require("nvim-tree.api")
 local view = require("nvim-tree.view")
 
-local function collapse_all()
-    require("nvim-tree.actions.tree-modifiers.collapse-all").fn()
-end
-
 local function edit_or_open()
-    -- open as vsplit on current node
-    local action = "edit"
-    local node = lib.get_node_at_cursor()
+  local node = api.tree.get_node_under_cursor()
 
-    -- Just copy what's done normally with vsplit
-    if node.link_to and not node.nodes then
-        require('nvim-tree.actions.node.open-file').fn(action, node.link_to)
-        view.close() -- Close the tree if file was opened
-
-    elseif node.nodes ~= nil then
-        lib.expand_or_collapse(node)
-
-    else
-        require('nvim-tree.actions.node.open-file').fn(action, node.absolute_path)
-        view.close() -- Close the tree if file was opened
-    end
-
+  if node.nodes ~= nil then
+    -- expand or collapse folder
+    api.node.open.edit()
+  else
+    -- open file
+    api.node.open.edit()
+    -- Close the tree if file was opened
+    view.close()
+  end
 end
 
+-- open as vsplit on current node
 local function vsplit_preview()
-    -- open as vsplit on current node
-    local action = "vsplit"
-    local node = lib.get_node_at_cursor()
+  local node = api.tree.get_node_under_cursor()
 
-    -- Just copy what's done normally with vsplit
-    if node.link_to and not node.nodes then
-        require('nvim-tree.actions.node.open-file').fn(action, node.link_to)
+  if node.nodes ~= nil then
+    -- expand or collapse folder
+    api.node.open.edit()
+  else
+    -- open file as vsplit
+    api.node.open.vertical()
+  end
 
-    elseif node.nodes ~= nil then
-        lib.expand_or_collapse(node)
-
-    else
-        require('nvim-tree.actions.node.open-file').fn(action, node.absolute_path)
-
-    end
-
-    -- Finally refocus on tree if it was lost
-    view.focus()
+  -- Finally refocus on tree if it was lost
+  view.focus()
 end
 ```
 
