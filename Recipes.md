@@ -26,7 +26,6 @@ vim.keymap.set("n", "H", api.tree.collapse_all, opts("Collapse All"))
 You'll also need to define these callbacks that `nvim-tree` will use, they'll need to be defined above the snippet above:
 ```lua
 local api = require("nvim-tree.api")
-local view = require("nvim-tree.view")
 
 local function edit_or_open()
   local node = api.tree.get_node_under_cursor()
@@ -38,7 +37,7 @@ local function edit_or_open()
     -- open file
     api.node.open.edit()
     -- Close the tree if file was opened
-    view.close()
+    api.tree.close()
   end
 end
 
@@ -55,7 +54,7 @@ local function vsplit_preview()
   end
 
   -- Finally refocus on tree if it was lost
-  view.focus()
+  api.tree.focus()
 end
 ```
 
