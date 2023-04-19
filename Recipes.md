@@ -743,6 +743,8 @@ Use the apis provided by neovim-tree to realize the following config:
 			end
 
 			vim.keymap.set("n", "p", api.fs.paste, opts("Paste"))
+			vim.keymap.set("n", "J", mark_move_j, opts("Toggle Bookmark Down"))
+			vim.keymap.set("n", "K", mark_move_k, opts("Toggle Bookmark Up"))
 
 			vim.keymap.set("n", "dd", mark_cut, opts("Cut File(s)"))
 			vim.keymap.set("n", "df", mark_trash, opts("Trash File(s)"))
