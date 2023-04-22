@@ -33,3 +33,8 @@ Source: [nvim-tree.lua](https://github.com/alex-courtis/arch/blob/b5f24e0e7b6554
 > Always WIP
 
 ![screenshot_2022-12-03_14-43-36_528599156](https://user-images.githubusercontent.com/118511626/205446629-8e170534-d964-49fb-882b-021f0c97f614.png)
+
+### [@hinell](https://github.com/hinell)
+> Always focus already-opened tab (see this [PR](https://github.com/nvim-tree/nvim-tree.lua/pull/2156))
+
+https://user-images.githubusercontent.com/8136158/233742234-c4f4bb4b-1927-4ab4-b0cc-779c64a0e1b1.mov
