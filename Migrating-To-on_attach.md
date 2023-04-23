@@ -20,7 +20,7 @@ Please note that these will be deprecated soon, you will receive a notification 
 
 Generate an `on_attach` function based on your existing `view.mappings` and `remove_keymaps`:
 
-1. Run `:NvimTreeGenerateOnAttach` to create and open `/tmp/my_on_attach.lua`
+1. Run `:NvimTreeGenerateOnAttach` to create and open `nvim-tree-on-attach.lua`. Usually in `$XDG_CACHE_HOME/nvim` or `%TEMP%\nvim\my_on_attach.lua`
 1. Add that function to your setup lua.
 1. Set `on_attach = on_attach,` in your configuration.
 1. Insert the contents of your custom functions at `-- your code goes here`
