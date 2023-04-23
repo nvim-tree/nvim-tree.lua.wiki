@@ -12,7 +12,7 @@ See `:help nvim-tree-mappings` and `:help nvim-tree-mappings-legacy` for all the
 
 You don't need to do anything right now; your existing `view.mappings` and `remove_keymaps` will still apply.
 
-Please note that these will be deprecated soon, you will receive a notification however they will continue to function.
+These are currently deprecated: you will receive a notification. They will soon be disabled and removed.
 
 ## Migrating
 
