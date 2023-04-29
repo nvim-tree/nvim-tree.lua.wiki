@@ -436,6 +436,25 @@ api.events.subscribe(api.events.Event.FileCreated, function(file)
 end)
 ```
 
+# Automatically already-opened file by `Enter` (`<CR>`)
+
+https://user-images.githubusercontent.com/8136158/233742234-c4f4bb4b-1927-4ab4-b0cc-779c64a0e1b1.mov
+
+> _NOTE: Added by [PR2161](https://github.com/nvim-tree/nvim-tree.lua/pull/2161)_
+
+```lua
+    require("nvim-tree").setup({
+        on_attach = function(bufnr)
+            local function opts(desc)
+                return { desc = 'nvim-tree: ' .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
+            end
+            local ok, api = pcall(require, "nvim-tree.api")
+            assert(ok, "api module is not found")
+            vim.keymap.set("n", "<CR>", api.node.open.tab_drop, opts("Tab drop"))
+        end
+    })
+```
+
 # Vinegar Style
 
 nvim-tree can behave like vinegar. To allow this, you will need to configure it in a specific way:
@@ -662,7 +681,7 @@ vim.keymap.set('n', 'T', cycle_sort, opts('Cycle Sort'))
 ```
 
 # Modify you `on_attach` function to have ability to operate multiple files at once!
-Use the apis provided by neovim-tree to realize the following config:
+Use the apis provided by neovim-tree to implement the following config:
 
 
 ```lua
