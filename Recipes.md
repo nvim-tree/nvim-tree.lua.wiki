@@ -436,7 +436,7 @@ api.events.subscribe(api.events.Event.FileCreated, function(file)
 end)
 ```
 
-# Automatically already-opened file by `Enter` (`<CR>`)
+# Automatically focus already-opened file by `Enter` (`<CR>`)
 
 https://user-images.githubusercontent.com/8136158/233742234-c4f4bb4b-1927-4ab4-b0cc-779c64a0e1b1.mov
 
