@@ -99,3 +99,31 @@ You can validate this configuration:
 :; fc-match monospace
 Hack Regular Nerd Font Complete.ttf: "Hack Nerd Font" "Regular"
 ```
+
+# "Could not start fs_event for path ..... :EMFILE"
+
+## Linux
+
+You have reached the user maximum total number of [inotify](https://en.wikipedia.org/wiki/Inotify) filesystem watcher handles.
+
+### Get This Limit
+
+```sh
+cat /proc/sys/fs/inotify/max_user_watches
+```
+
+### Set A Higher Limit
+
+Create a file (as root) `/etc/sysctl.d/fs.conf`
+
+```
+fs.inotify.max_user_watches = 1048576
+```
+
+Apply the new limit:
+
+```sh
+sudo sysctl -p --system
+```
+
+On some distributions the limit may need to be placed in `/etc/sysctl.conf` instead of `/etc/sysctl.d`
