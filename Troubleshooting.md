@@ -106,13 +106,13 @@ Hack Regular Nerd Font Complete.ttf: "Hack Nerd Font" "Regular"
 
 You have reached the user maximum total number of [inotify](https://en.wikipedia.org/wiki/Inotify) filesystem watcher handles.
 
-### Get This Limit
+_Get This Limit_
 
 ```sh
 cat /proc/sys/fs/inotify/max_user_watches
 ```
 
-### Set A Higher Limit
+_Set A Higher Limit_
 
 Create a file (as root) `/etc/sysctl.d/fs.conf`
 
