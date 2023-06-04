@@ -75,6 +75,8 @@ git config core.untrackedcache true
 
 Your terminal emulator must be configured to use the [patched font](https://www.nerdfonts.com/) such as "Hack Nerd Font".
 
+You might find that the icons are the incorrect size or cut off. There are sometimes multiple variants of hack fonts; experiment with each e.g. `Hack Nerd Font` vs `Hack Nerd Font Mono`
+
 ## Linux
 
 The patched font can be configured as the default monospace font, which terminal emulators, browsers etc. will likely use. See [Font configuration](https://wiki.archlinux.org/title/Font_configuration) for further information.
