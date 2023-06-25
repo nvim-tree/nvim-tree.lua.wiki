@@ -50,3 +50,12 @@ return {
   end,
 }
 ```
+
+# Older neovim Versions
+
+If you cannot use the required version of nvim-tree you may use an older version via tag:
+
+* `compat-nvim-0.7`
+* `compat-nvim-0.6`
+
+Please note that these compatibility versions are not maintained or updated.
