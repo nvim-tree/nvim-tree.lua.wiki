@@ -188,7 +188,6 @@ vim.api.nvim_create_autocmd("QuitPre", {
     local wins = vim.api.nvim_list_wins()
     for _, w in ipairs(wins) do
       local bufname = vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(w))
-      print(bufname)
       if bufname:match("NvimTree_") ~= nil then
         table.insert(tree_wins, w)
       end
@@ -196,9 +195,6 @@ vim.api.nvim_create_autocmd("QuitPre", {
         table.insert(floating_wins, w)
       end
     end
-    print(#wins)
-    print(#floating_wins)
-    print(#tree_wins)
     if 1 == #wins - #floating_wins - #tree_wins then
       -- Should quit, so we close all invalid windows.
       for _, w in ipairs(tree_wins) do
