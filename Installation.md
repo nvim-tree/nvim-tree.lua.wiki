@@ -42,6 +42,7 @@ Importing file below or directory it is contained on lazy setup.
 return {
   "nvim-tree/nvim-tree.lua",
   version = "*",
+  lazy = false,
   dependencies = {
     "nvim-tree/nvim-web-devicons",
   },
@@ -51,6 +52,14 @@ return {
 }
 ```
 
+# Lazy Loading
+
+Lazy loading is not recommended.
+
+nvim-tree `setup` is very inexpensive, doing little more than validating and setting configuration. There's no performance benefit for lazy loading.
+
+Lazy loading can be problematic due to the somewhat nondeterministic startup order of plugins, session managers, netrw, `"VimEnter"` event etc.
+
 # Older neovim Versions
 
 If you cannot use the required version of nvim-tree you may use an older version via tag:
@@ -59,3 +68,4 @@ If you cannot use the required version of nvim-tree you may use an older version
 * `compat-nvim-0.6`
 
 Please note that these compatibility versions are not maintained or updated.
+
