@@ -66,7 +66,7 @@ log.line("dev", "do_copy uid %d '%s' -> '%s'", source_stats.uid, source, destina
 
 Watch:
 ```sh
-tail -F ~/.cache/nvim/nvim-tree.log
+tail -F ${XDG_STATE_HOME}/nvim/nvim-tree.log
 ```
 
 # Re-running setup

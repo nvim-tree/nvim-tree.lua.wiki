@@ -19,9 +19,9 @@ You can use binary search method to find the culprit quickly: disable half of yo
 
 # Diagnostic Logging
 
-You may enable diagnostic logging to nvim's cache standard-path. See `:help nvim-tree.log` and `:help standard-path`.
+You may enable diagnostic logging to nvim's log standard-path. See `:help nvim-tree.log` and `:help standard-path`.
 
-This is usually `$XDG_CACHE_HOME/nvim/nvim-tree.log` on Linux, and `~\AppData\Local\Temp\nvim` on Windows. Use `:echo stdpath("cache")` to confirm the location on your system.
+This is usually `${XDG_STATE_HOME}/nvim/nvim-tree.log` on Linux, and `~\AppData\Local\Temp\nvim` on Windows. Use `:echo stdpath("log")` to confirm the location on your system.
 
 # Performance Issues
 
@@ -42,7 +42,7 @@ log = {
 },
 ```
 
-Please attach `$XDG_CACHE_HOME/nvim/nvim-tree.log` if you raise an issue.
+Please attach `${XDG_STATE_HOME}/nvim/nvim-tree.log` if you raise an issue.
 
 # Performance Tips
 
