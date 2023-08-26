@@ -1,3 +1,11 @@
+## Breaking Update 2023 08
+
+The legacy `view.mappings.list` mechanism for defining mappings has now been completely removed. `on_attach` is the one and only means to define mappings.
+
+You will receive an error on startup when `view.mappings.list` is defined and no mappings will be applied.
+
+If have not migrated your `view.mappings.list` you can do so by reverting nvim-tree.lua to `ace6422` and following this guide.
+
 ## New: The `on_attach` Function
 
 This function runs when the nvim-tree buffer is created.
