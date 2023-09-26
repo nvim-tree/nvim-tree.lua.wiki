@@ -120,6 +120,8 @@ Create a file (as root) `/etc/sysctl.d/fs.conf`
 
 ```
 fs.inotify.max_user_watches = 1048576
+# you may also need to increase the max number of instances
+fs.inotify.max_user_instances = 256
 ```
 
 Apply the new limit:
