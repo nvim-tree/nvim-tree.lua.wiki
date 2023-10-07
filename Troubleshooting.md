@@ -102,7 +102,7 @@ You can validate this configuration:
 Hack Regular Nerd Font Complete.ttf: "Hack Nerd Font" "Regular"
 ```
 
-# "Could not start fs_event for path ..... :EMFILE"
+# `fs.inotify.max_user_watches` exceeded
 
 ## Linux
 
