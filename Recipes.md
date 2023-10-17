@@ -986,3 +986,40 @@ end
 vim.keymap.set('n', 'c', clear_and_copy, opts('Copy'))
 vim.keymap.set('n', 'x', clear_and_cut, opts('Cut'))
 ```
+
+# Smart nvim-tree toggling
+
+https://github.com/nvim-tree/nvim-tree.lua/assets/8136158/5ab6e864-9e10-4515-8b2e-ed33e3624adc
+
+[@hinell](https://github.com/hinell)
+
+> Use single hotkeys to toggle/focus nvim-tree: <br/>
+If nvim-tree is focused - close it<br/>
+Or always focus nvim-tree otherwise
+
+```lua
+-- init.lua
+local nvimTreeFocusOrToggle = function ()
+	local nvimTree=require("nvim-tree.api")
+	local currentBuf = vim.api.nvim_get_current_buf()
+	local currentBufFt = vim.api.nvim_get_option_value("filetype", { buf = currentBuf })
+	if currentBufFt == "NvimTree" then
+		nvimTree.tree.toggle()
+	else
+		nvimTree.tree.focus()
+	end
+end
+
+
+vim.keymap.set("n", "<A-1>", nvimTreeFocusOrToggle)
+
+-- or legendary
+
+legendary.setup({
+	-- ..
+	keymaps = {
+		  { '<A-1>', nvimTreeFocusOrToggle, description = "nvim-tree: focus/toggle nvim-tree" }
+	}
+})
+
+```
