@@ -440,7 +440,10 @@ end)
 
 https://user-images.githubusercontent.com/8136158/233742234-c4f4bb4b-1927-4ab4-b0cc-779c64a0e1b1.mov
 
-> _NOTE: Added by [PR2161](https://github.com/nvim-tree/nvim-tree.lua/pull/2161)_
+[@hinell](https://github.com/hinell)
+
+> [!NOTE]  
+> REF: [PR2161](https://github.com/nvim-tree/nvim-tree.lua/pull/2161)
 
 ```lua
     require("nvim-tree").setup({
