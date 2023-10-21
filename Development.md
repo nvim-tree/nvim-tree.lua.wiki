@@ -77,3 +77,55 @@ Setup may be run many times by the user and you are encouraged to test it.
 :lua _G.setup()
 ```
 
+# OS Feature Flags
+
+Script run by various users ~2023 10 to evaluate `vim.fn.has` for all known feature flags from [src/nvim/eval/funcs.c](https://github.com/neovim/neovim/blob/a6e74c1f0a2bbf03f5b99c167b549018f4c8fb0d/src/nvim/eval/funcs.c#L3052)
+
+Notable:
+
+## Linux
+
+```
+linux=1
+macunix=0
+unix=1
+win32=0
+win64=0
+wsl=0
+```
+
+## WSL
+
+```
+linux=1
+macunix=0
+unix=1
+win32=0
+win64=0
+wsl=1
+```
+
+## PowerShell
+
+```
+linux=0
+macunix=0
+unix=0
+win32=1
+win64=1
+wsl=0
+```
+
+nvim-qt also: `gui_running=1`
+
+## macOS
+
+Unknown
+
+## Cygwin
+
+Unknown
+
+## msys2
+
+Unknown
