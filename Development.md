@@ -79,7 +79,7 @@ Setup may be run many times by the user and you are encouraged to test it.
 
 # OS Feature Flags
 
-[has.lua](https://gist.github.com/alex-courtis/055d93b7832d7925a29ec0fa5ca2c0bb#file-has-lua) run by various users ~2023 10 to evaluate `vim.fn.has` for all known feature flags from [src/nvim/eval/funcs.c](https://github.com/neovim/neovim/blob/a6e74c1f0a2bbf03f5b99c167b549018f4c8fb0d/src/nvim/eval/funcs.c#L3052)
+Script run by [various users ~2023 10](https://github.com/nvim-tree/nvim-tree.lua/issues?q=is%3Aissue+has.lua.gz) to evaluate `vim.fn.has` for all known feature flags from [src/nvim/eval/funcs.c](https://github.com/neovim/neovim/blob/a6e74c1f0a2bbf03f5b99c167b549018f4c8fb0d/src/nvim/eval/funcs.c#L3052)
 
 Notable:
 
@@ -87,7 +87,10 @@ Notable:
 
 ```
 linux=1
+mac=0
 macunix=0
+osx=0
+osxdarwin=0
 unix=1
 win32=0
 win64=0
@@ -98,7 +101,10 @@ wsl=0
 
 ```
 linux=1
+mac=0
 macunix=0
+osx=0
+osxdarwin=0
 unix=1
 win32=0
 win64=0
@@ -109,7 +115,10 @@ wsl=1
 
 ```
 linux=0
+mac=0
 macunix=0
+osx=0
+osxdarwin=0
 unix=0
 win32=1
 win64=1
@@ -120,7 +129,17 @@ nvim-qt also: `gui_running=1`
 
 ## macOS
 
-Unknown
+```
+linux=0
+mac=1
+macunix=1
+osx=1
+osxdarwin=1
+unix=1
+win32=0
+win64=0
+wsl=0
+```
 
 ## Cygwin
 
