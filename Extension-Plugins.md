@@ -7,3 +7,9 @@ It automatically applies any necessary workspace edits when performing file oper
 # [mini.base16](https://github.com/echasnovski/mini.base16)
 
 Applies base16 colours to some icons and text.
+
+# [nvim-tree.lua-float-preview](https://github.com/JMarkin/nvim-tree.lua-float-preview)
+
+**Float Preview:** various `api.node.open`, `api.tree` and `api.fs` operations will use a floating window.
+
+See `on_attach` example provided.
