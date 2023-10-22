@@ -147,4 +147,14 @@ Unknown
 
 ## msys2
 
-Unknown
+```
+linux=0
+mac=0
+macunix=0
+osx=0
+osxdarwin=0
+unix=0
+win32=1
+win64=1
+wsl=0
+```
