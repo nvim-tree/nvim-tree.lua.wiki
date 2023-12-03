@@ -1,4 +1,4 @@
-# Creatng Directories
+# Creating Directories
 
 Use the "Create File Or Directory" mapping, default `A`, appending a trailing slash.
 
