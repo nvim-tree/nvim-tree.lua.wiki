@@ -234,6 +234,26 @@ require('nvim-tree').setup({
 
 ![screen](https://user-images.githubusercontent.com/31312212/206869912-3ac53e08-9256-495f-b240-5f9f95ad2419.png)
 
+If you want to automatically resize the floating window when neovim's window size changes, add this to your config:
+```lua
+local tree_api = require("nvim-tree")
+local tree_view = require("nvim-tree.view")
+
+vim.api.nvim_create_augroup("NvimTreeResize", {
+  clear = true,
+})
+
+vim.api.nvim_create_autocmd({ "VimResized" }, {
+  group = "NvimTreeResize",
+  callback = function()
+    if tree_view.is_visible() then
+      tree_view.close()
+      tree_api.open()
+    end
+  end
+})
+```
+
 Original solution by [@davidsierradz](https://github.com/davidsierradz) and
 [@alex-courtis](https://github.com/alex-courtis) (see
 [#1538](https://github.com/nvim-tree/nvim-tree.lua/pull/1538)). Recipe written
