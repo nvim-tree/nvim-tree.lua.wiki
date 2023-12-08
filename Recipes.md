@@ -1043,3 +1043,25 @@ legendary.setup({
 })
 
 ```
+
+# Prevent NvimTree buffers in shada
+
+@JosefLitos
+
+Simplest approach is to bind your nvimtree exit keybind to `<Cmd>bwipeout<CR>`. That method closes the current buffer without saving it to your jumps list nor anywhere else.
+If you have a quick closing keybind, you can use regexes to choose the method for closing:
+```lua
+local function close()
+	local name = vim.api.nvim_buf_get_name(0)
+	if
+		name:find('.git/', 7, true)
+		-- or name:match 'node_modules'
+		or name:match 'NvimTree_[0-9]+$'
+		or not vim.loop.fs_stat(name)
+	then
+		vim.cmd.bwipeout()
+	else
+		vim.cmd.bdelete()
+	end
+end
+```
