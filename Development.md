@@ -30,6 +30,14 @@ Run with
 nvim -nu /tmp/nvt-min.lua
 ```
 
+# Lua Language Server
+
+[luals](https://luals.github.io) is strongly advised during development. It provides autocomplete, navigation etc. as well as diagnostics.
+
+`scripts/luals-check-.sh` is run during CI and must return no issues.
+
+See [https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md#lua_ls](nvim-lspconfig quickstart config)
+
 # Debug Logging
 
 Using `print` can be a little problematic when there are many messages.
