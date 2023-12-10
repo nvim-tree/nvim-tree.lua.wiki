@@ -1065,3 +1065,7 @@ local function close()
 	end
 end
 ```
+
+Alternatively you can use the `nvim-tree.on_attach` config function to add a hook on close:
+```lua
+```
