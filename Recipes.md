@@ -1066,6 +1066,9 @@ local function close()
 end
 ```
 
-Alternatively you can use the `nvim-tree.on_attach` config function to add a hook on close:
+Alternatively you can add a hook for closing with the `nvim-tree.on_attach` config function:
 ```lua
+vim.api.nvim_create_autocmd('BufDelete', {callback = function(state)
+  vim.opt.shada:append(state.file)
+end})
 ```
