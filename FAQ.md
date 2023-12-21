@@ -1,6 +1,6 @@
 # Creating Directories
 
-Use the "Create File Or Directory" mapping, default `A`, appending a trailing slash.
+Use the "Create File Or Directory" mapping, default `a`, appending a trailing slash.
 
 e.g. `foo/` to create a directory `foo`
 
