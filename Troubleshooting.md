@@ -71,6 +71,22 @@ git config core.fsmonitor true
 git config core.untrackedcache true
 ```
 
+## Ignore Large Directories
+
+There may be a directory in your tree with a huge number of files that are frequently created, updated and deleted. A common example is `node_modules`.
+
+Filesystem watchers and git will choke on such directories, resulting in seconds long operations.
+
+Ignore these e.g.:
+
+```lua
+filesystem_watchers = {
+  ignore_dirs = {
+    "node_modules",
+  },
+},
+```
+
 # Icons Not Correctly Shown
 
 Your terminal emulator must be configured to use the [patched font](https://www.nerdfonts.com/) such as "Hack Nerd Font".
