@@ -1046,7 +1046,7 @@ legendary.setup({
 
 # Prevent NvimTree buffers in shada
 
-@JosefLitos
+[@JosefLitos](https://github.com/JosefLitos)
 
 Simplest approach is to bind your nvimtree exit keybind to `<Cmd>bwipeout<CR>`. That method closes the current buffer without saving it to your jumps list nor anywhere else.
 If you have a quick closing keybind, you can use regexes to choose the method for closing:
@@ -1073,6 +1073,26 @@ vim.api.nvim_create_autocmd('BufDelete', {callback = function(state)
 end})
 ```
 
+# Root folder label shortener
+
+[@JosefLitos](https://github.com/JosefLitos)
+
+Turn long paths into something short yet understandable:
+```
+/home/user/Documents/PG/proj-name/src/DirName
+→
+~/D/PG/p-n/s/DName
+```
+
+```lua
+local function label(path)
+  path = path:gsub(os.getenv 'HOME', '~', 1)
+  return path:gsub('([a-zA-Z])[a-z0-9]+', '%1') .. path:match '[a-zA-Z]([a-z0-9]*)$'
+end
+local api = require 'nvim-tree.api'
+local nt = require 'nvim-tree'
+nt.setup { renderer = { root_folder_label = label, group_empty = label } }
+```
 
 # Toggle Adaptive Width
 
