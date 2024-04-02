@@ -56,11 +56,13 @@ If you are using fish as an editor shell (which might be fixed in the future), t
 
 ## Git Timeouts
 
-Huge git repositories may timeout after the default `git.timeout` of 400ms. Try increasing that in your setup if you see `[git] job timed out` in the logs.
+Huge git repositories may timeout after the default `git.timeout` of 400ms.
 
-Try manually running the git command (see the logs) in your shell e.g. `git --no-optional-locks status --porcelain=v1 --ignored=matching -u`.
+You will see "5 git jobs have timed out after git.timeout 400ms, disabling git integration." and `[git] job timed out` in the logs.
 
-Try temporarily disabling git integration by setting `git.enable = false`
+Manually run and time the git command (see the logs) in your shell e.g. `time git --no-optional-locks status --porcelain=v1 --ignored=matching -u` to see how long git itself takes. The last metric (total elapsed) is the key.
+
+Increase the timeout as needed: `:help nvim-tree.git.timeout`
 
 ## Git fsmonitor Daemon
 
