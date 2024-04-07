@@ -1087,7 +1087,8 @@ Turn long paths into something short yet understandable:
 ```lua
 local function label(path)
   path = path:gsub(os.getenv 'HOME', '~', 1)
-  return path:gsub('([a-zA-Z])[a-z0-9]+', '%1') .. path:match '[a-zA-Z]([a-z0-9]*)$'
+  return path:gsub('([a-zA-Z])[a-z0-9]+', '%1') .. 
+    (path:match '[a-zA-Z]([a-z0-9]*)$' or '')
 end
 local api = require 'nvim-tree.api'
 local nt = require 'nvim-tree'
