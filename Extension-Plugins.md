@@ -10,7 +10,7 @@ It automatically applies any necessary workspace edits when performing file oper
 
 See `on_attach` example provided.
 
-# [nvim-tree-preview](https://gist.github.com/b0o/d45565c81dbc930a6e20513d05bfc69a)
+# [nvim-tree-preview.lua](https://github.com/b0o/nvim-tree-preview.lua)
 
 Alternative to nvim-tree.lua-float-preview.
 
