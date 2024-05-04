@@ -13,11 +13,11 @@ Recommended
 * `antosha417/nvim-lsp-file-operations` LSP file operation handling
 * `echasnovski/mini.base16` base16 colours
 
-# Plugin Managers
+## Neovim Plugin Manager
 
-Please add unlisted plugin managers to this page.
+Please add your preferred plugin manager.
 
-## [packer](https://github.com/wbthomason/packer.nvim)
+### [packer](https://github.com/wbthomason/packer.nvim)
 
 ```lua
 use {
@@ -28,14 +28,14 @@ use {
 }
 ```
 
-## [vim-plug](https://github.com/junegunn/vim-plug)
+### [vim-plug](https://github.com/junegunn/vim-plug)
 
 ```vim
 Plug 'nvim-tree/nvim-web-devicons' " optional
 Plug 'nvim-tree/nvim-tree.lua'
 ```
 
-## [lazy](https://github.com/folke/lazy.nvim.git)
+### [lazy](https://github.com/folke/lazy.nvim.git)
 
 Importing file below or directory it is contained on lazy setup.
 ```lua
@@ -51,6 +51,15 @@ return {
   end,
 }
 ```
+
+## Operating System Package
+
+Ensure that your neovim plugin manager is not managing these plugins.
+
+### [Arch Linux](https://archlinux.org/)
+
+* [neovim-tree-lua-git](https://aur.archlinux.org/packages/neovim-tree-lua-git)
+* [neovim-web-devicons-git](https://aur.archlinux.org/packages/neovim-web-devicons-git) (optional)
 
 # Lazy Loading
 
