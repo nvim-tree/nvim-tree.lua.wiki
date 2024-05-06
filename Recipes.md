@@ -1143,3 +1143,28 @@ Map in your `on_attach`, could also be global:
 ```lua
 vim.keymap.set('n', 'A',        toggle_width_adaptive,                        opts('Toggle Adaptive Width'))
 ```
+
+# Setting a separate statusline for nvim-tree windows
+
+[@mkalinski](https://github.com/mkalinski)
+[@alex-courtis](https://github.com/alex-courtis)
+
+Often, a rich statusline does not behave well in a very narrow vertical split window, like nvim-tree normally uses. See [#424](https://github.com/nvim-tree/nvim-tree.lua/issues/424) for example.
+
+A different, simpler statusline for nvim-tree windows can be configured like this:
+
+```lua
+local nt_api = require'nvim-tree.api'
+
+nt_api.events.subscribe(nt_api.events.Event.TreeOpen, function()
+  local tree_winid = nt_api.tree.winid()
+
+  if tree_winid ~= nil then
+    vim.api.nvim_set_option_value('statusline', '%t', {scope = 'local', win = tree_winid})
+  end
+end)
+```
+
+Statusline value of `'%t'` will make nvim-tree windows display just the title `NvimTree_#`. See `:h 'statusline` for explanation of how statusline strings work.
+
+To make nvim-tree have no visible statusline at all, you can use a value of a single space `' '`. Note, that using a value of empty string `''` will make Neovim fall back to global statusline, which is the opposite of what we want.
