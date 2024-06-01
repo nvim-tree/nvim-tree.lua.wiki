@@ -632,32 +632,52 @@ vim.api.nvim_create_autocmd({ 'BufEnter' }, {
 
 This autocmd will check whether nvim-tree is open when the session is restored and refresh it.
 
-# Go to last used hidden buffer when deleting a buffer
+# Make `:q` and `:bd` work as if tree was not visible
 
 [@mikehaertl](https://github.com/mikehaertl)
 
-Without nvim-tree when a buffer in a single window is deleted with [:bdelete](https://neovim.io/doc/user/windows.html#%3Abdelete) neovim goes to the most recent entry in the jump list that points into a loaded buffer (i.e. some hidden buffer). When nvim-tree is open you end up with a single window with nvim-tree instead. The following script tries to fix this.
+When closing the last window besides nvim-tree with `:q` or `:bd` you end up with a single window with nvim-tree.
+
+The following script makes the two commands behave as if the tree was closed:
+
+* [:q](https://neovim.io/doc/user/editing.html#%3Aq) will quit vim if only a single window (besides the tree) is open (unless there are unsaved changes)
+* [:bdelete](https://neovim.io/doc/user/windows.html#%3Abdelete) will show the most recent entry in the jump list that points into a loaded buffer (i.e. some hidden buffer) or an empty buffer in the current window
+
 
 ```lua
-vim.api.nvim_create_autocmd('BufEnter', {
-  nested = true,
-  callback = function()
+-- Make :bd and :q behave as usual when tree is visible
+vim.api.nvim_create_autocmd({'BufEnter', 'QuitPre'}, {
+  nested = false,
+  callback = function(e)
+    local tree = require('nvim-tree.api').tree
+
+    -- Nothing to do if tree is not opened
+    if not tree.is_visible() then
+      return
+    end
+
+    -- How many windows do we have? (excluding floats e.g. from incline)
     local winCount = 0
     for _,winId in ipairs(vim.api.nvim_list_wins()) do
-      -- exclude floating windows (e.g. from incline plugin)
       if vim.api.nvim_win_get_config(winId).relative == '' then
         winCount = winCount + 1
       end
     end
-    -- Only 1 window with nvim-tree left: we probably closed a file buffer
-    if winCount == 1 and require('nvim-tree.utils').is_nvim_tree_buf() then
-      local api = require('nvim-tree.api')
+
+    -- We want to quit and only one window besides tree is left
+    if e.event == 'QuitPre' and winCount == 2 then
+      vim.api.nvim_cmd({cmd = 'qall'}, {})
+    end
+
+    -- :bd was probably issued an only tree window is left
+    -- Behave as if tree was closed (see `:h :bd`)
+    if e.event == 'BufEnter' and winCount == 1 then
       -- Required to avoid "Vim:E444: Cannot close last window"
       vim.defer_fn(function()
         -- close nvim-tree: will go to the last buffer used before closing
-        api.tree.toggle({find_file = true, focus = true})
+        tree.toggle({find_file = true, focus = true})
         -- re-open nivm-tree
-        api.tree.toggle({find_file = true, focus = false})
+        tree.toggle({find_file = true, focus = false})
       end, 10)
     end
   end
