@@ -656,10 +656,10 @@ vim.api.nvim_create_autocmd({'BufEnter', 'QuitPre'}, {
       return
     end
 
-    -- How many windows do we have? (excluding floats e.g. from incline)
+    -- How many focusable windows do we have? (excluding e.g. incline status window)
     local winCount = 0
     for _,winId in ipairs(vim.api.nvim_list_wins()) do
-      if vim.api.nvim_win_get_config(winId).relative == '' then
+      if vim.api.nvim_win_get_config(winId).focusable then
         winCount = winCount + 1
       end
     end
