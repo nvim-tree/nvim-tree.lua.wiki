@@ -1192,3 +1192,28 @@ end)
 Statusline value of `'%t'` will make nvim-tree windows display just the title `NvimTree_#`. See `:h 'statusline` for explanation of how statusline strings work.
 
 To make nvim-tree have no visible statusline at all, you can use a value of a single space `' '`. Note, that using a value of empty string `''` will make Neovim fall back to global statusline, which is the opposite of what we want.
+
+# Toggle nvim-tree open / closed with nt
+
+@jimafisk
+
+Add the following script to `~/.config/nvim/init.vim` to hide/show nvim-tree by typing <kbd>n</kbd><kbd>t</kbd> in quick succession:
+
+```vim
+function! NvimTreeToggleAll()
+   let current_tab = tabpagenr()
+   if g:nvim_tree_open
+      tabdo NvimTreeClose
+      let g:nvim_tree_open = 0
+   else
+      tabdo NvimTreeOpen
+      let g:nvim_tree_open = 1
+   endif
+   execute 'tabnext' current_tab
+endfunction
+let g:nvim_tree_open = 0
+if isdirectory(argv(0))
+   let g:nvim_tree_open = 1
+endif
+nnoremap nt :call NvimTreeToggleAll()<CR>
+```
