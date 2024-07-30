@@ -1283,7 +1283,7 @@ Got a workaround for pasting all marked files:
     else 
       for _, node in ipairs(marked_nodes) do
         tree_api.fs.copy.node(node)
-        under_cursor(tree_api.fs.paste)
+        tree_api.fs.paste(tree_api.tree.get_node_under_cursor())
       end
       tree_api.fs.clear_clipboard()
     end
