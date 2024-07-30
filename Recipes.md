@@ -1262,4 +1262,31 @@ end)
 vim.keymap.set('n', '<leader>e', function()
   api.tree.find_file({ open = true, focus = true })
 end)
+
+# Bulk paste marked files
+
+[@Frankwii](https://www.github.com/Frankwii)
+
+Got a workaround for pasting all marked files:
+
+```lua
+  local tree_api = require('nvim-tree.api')
+  local function opts(desc)
+    return { desc = 'Tree: ' .. desc, buffer = bufnr , noremap = true, silent = true }
+  end
+
+  local bulk_paste = function()
+    local marked_nodes = tree_api.marks.list()
+    if next(marked_nodes) == nil then
+      vim.api.nvim_echo({{"No nodes are marked to paste","None"}},false,{})
+    else 
+      for _, node in ipairs(marked_nodes) do
+        tree_api.fs.copy.node(node)
+        under_cursor(tree_api.fs.paste)
+      end
+      tree_api.fs.clear_clipboard()
+    end
+  end
+  keymap('n', 'p',bulk_paste, opts('Paste marked files'))
+```
 ```
