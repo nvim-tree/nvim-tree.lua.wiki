@@ -1262,6 +1262,7 @@ end)
 vim.keymap.set('n', '<leader>e', function()
   api.tree.find_file({ open = true, focus = true })
 end)
+```
 
 # Bulk paste marked files
 
