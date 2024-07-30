@@ -1289,4 +1289,3 @@ Got a workaround for pasting all marked files:
   end
   keymap('n', 'p',bulk_paste, opts('Paste marked files'))
 ```
-```
