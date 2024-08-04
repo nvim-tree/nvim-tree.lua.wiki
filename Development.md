@@ -87,7 +87,7 @@ Setup may be run many times by the user and you are encouraged to test it.
 
 # OS Feature Flags
 
-Script run by [various users ~2023 10](https://github.com/nvim-tree/nvim-tree.lua/issues?q=is%3Aissue+has.lua.gz) to evaluate `vim.fn.has` for all known feature flags from [src/nvim/eval/funcs.c](https://github.com/neovim/neovim/blob/a6e74c1f0a2bbf03f5b99c167b549018f4c8fb0d/src/nvim/eval/funcs.c#L3052)
+[Script](https://github.com/nvim-tree/nvim-tree.lua/issues/2467#issuecomment-1763229460) run by [various users ~2023 10](https://github.com/nvim-tree/nvim-tree.lua/issues?q=is%3Aissue+has.lua.gz) to evaluate `vim.fn.has` for all known feature flags from [src/nvim/eval/funcs.c](https://github.com/neovim/neovim/blob/a6e74c1f0a2bbf03f5b99c167b549018f4c8fb0d/src/nvim/eval/funcs.c#L3052)
 
 Notable:
 
