@@ -73,7 +73,7 @@ lspconfig.lua_ls.setup({
 })
 ```
 
-## `hrsh7th/nvim-cmp` Completion Plugin
+### `hrsh7th/nvim-cmp` Completion Plugin
 
 See @alex-courtis lsp configuration with some "sensible defaults" and integration with the [hrsh7th/nvim-cmp](https://github.com/hrsh7th/nvim-cmp) completion engine: [lsp.lua](https://github.com/alex-courtis/arch/blob/f834ea9384c425c60548c4e0176f7f84fab06811/config/nvim/lua/amc/plugins/lsp.lua), [cmp.lua](https://github.com/alex-courtis/arch/blob/f834ea9384c425c60548c4e0176f7f84fab06811/config/nvim/lua/amc/plugins/cmp.lua)
 
