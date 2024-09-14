@@ -34,9 +34,33 @@ nvim -nu /tmp/nvt-min.lua
 
 [luals](https://luals.github.io) is strongly advised during development. It provides autocomplete, navigation etc. as well as diagnostics.
 
-`scripts/luals-check-.sh` is run during CI and must return no issues.
+`scripts/luals-check.sh` is run during CI and must return no issues.
 
-See [https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md#lua_ls](nvim-lspconfig quickstart config)
+## "Native" neovim Configuration
+
+No additional plugin required. Start `lua-language-server` via `:help vim.lsp.start` when a buffer's `&filetype` is set:
+```lua
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "lua",
+  callback = function()
+    vim.lsp.start {
+      name = "my-luals",
+      cmd = { "lua-language-server" },
+      root_dir = vim.fs.root(0, '.luarc.json'),
+    }
+  end,
+})
+```
+
+`name` identifies the instance, which will be joined on `vim.lsp.start`, rather than starting a new instance.
+
+`root_dir` searches up the filesystem from the open buffer until nvim-tree's [.luarc.json](https://github.com/nvim-tree/nvim-tree.lua/blob/master/.luarc.json) is found.
+
+## `neovim/nvim-lspconfig` Plugin
+
+[neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) is the "official" lsp manager.
+
+See [luals quickstart config](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md#lua_ls)
 
 # Debug Logging
 
