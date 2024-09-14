@@ -36,7 +36,7 @@ nvim -nu /tmp/nvt-min.lua
 
 `scripts/luals-check.sh` is run during CI and must return no issues.
 
-## "Native" neovim Configuration
+## Native neovim Configuration
 
 No additional plugin required. Start `lua-language-server` via `:help vim.lsp.start` when a buffer's `&filetype` is set:
 ```lua
@@ -61,6 +61,21 @@ vim.api.nvim_create_autocmd("FileType", {
 [neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) is the "official" lsp manager.
 
 See [luals quickstart config](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md#lua_ls)
+
+This automatically handles the parameters in the native example above.
+
+Minimal example:
+```lua
+local lspconfig = require("lspconfig")
+
+lspconfig.lua_ls.setup({
+  capabilities = vim.lsp.protocol.make_client_capabilities(),
+})
+```
+
+## `hrsh7th/nvim-cmp` Completion Plugin
+
+See @alex-courtis lsp configuration with some "sensible defaults" and integration with the [hrsh7th/nvim-cmp](https://github.com/hrsh7th/nvim-cmp) completion engine: [lsp.lua](https://github.com/alex-courtis/arch/blob/f834ea9384c425c60548c4e0176f7f84fab06811/config/nvim/lua/amc/plugins/lsp.lua), [cmp.lua](https://github.com/alex-courtis/arch/blob/f834ea9384c425c60548c4e0176f7f84fab06811/config/nvim/lua/amc/plugins/cmp.lua)
 
 # Debug Logging
 
