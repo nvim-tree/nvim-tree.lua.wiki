@@ -56,6 +56,12 @@ vim.api.nvim_create_autocmd("FileType", {
 
 `root_dir` searches up the filesystem from the open buffer until nvim-tree's [.luarc.json](https://github.com/nvim-tree/nvim-tree.lua/blob/master/.luarc.json) is found.
 
+## Formatting
+
+[EmmyLuaCodeStyle](https://github.com/CppCXY/EmmyLuaCodeStyle) is the default lua-language-server formatter. It's `CodeFormat` utility is used for CI and CLI styling.
+
+You can format via the standard `vim.lsp.buf.format()`
+
 ## `neovim/nvim-lspconfig` Plugin
 
 [neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) is the "official" lsp manager.
