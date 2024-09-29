@@ -38,3 +38,6 @@ Source: [nvim-tree.lua](https://github.com/alex-courtis/arch/blob/b5f24e0e7b6554
 > _See also a [video demo](https://user-images.githubusercontent.com/8136158/233742234-c4f4bb4b-1927-4ab4-b0cc-779c64a0e1b1.mov)_
 ![image](https://github.com/nvim-tree/nvim-tree.lua/assets/8136158/594e5fcf-1a58-4060-b5fa-618f3dee2bff)
 
+### [@ZeddNyx](https://github.com/Zeddnyx/znvim)
+Float and simply ui with gruvbox theme
+![preview](https://imgur.com/6D6z71P.png)
