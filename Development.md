@@ -62,6 +62,24 @@ vim.api.nvim_create_autocmd("FileType", {
 
 You can format via the standard `vim.lsp.buf.format()`
 
+A convenience function and mapping:
+```lua
+local function format()
+  -- use LSP formatting if available for this buffer
+  for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+    if client.server_capabilities.documentFormattingProvider then
+      vim.lsp.buf.format()
+      return
+    end
+  end
+
+  -- fall back to vim native
+  vim.cmd([[silent! norm! gg=G``]])
+end
+
+vim.keymap.set("n", "<leader>f", format, { desc = "format" })
+```
+
 ## `neovim/nvim-lspconfig` Plugin
 
 [neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) is the "official" lsp manager.
