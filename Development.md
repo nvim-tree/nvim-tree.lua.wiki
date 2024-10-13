@@ -36,25 +36,22 @@ nvim -nu /tmp/nvt-min.lua
 
 `scripts/luals-check.sh` is run during CI and must return no issues.
 
-## Native neovim Configuration
+## Setup
 
-No additional plugin required. Start `lua-language-server` via `:help vim.lsp.start` when a buffer's `&filetype` is set:
+[neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) is the "official" lsp manager.
+
+See [luals quickstart config](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md#lua_ls)
+
+This automatically handles the parameters in the native example above.
+
+Minimal example:
 ```lua
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "lua",
-  callback = function()
-    vim.lsp.start {
-      name = "my-luals",
-      cmd = { "lua-language-server" },
-      root_dir = vim.fs.root(0, '.luarc.json'),
-    }
-  end,
+local lspconfig = require("lspconfig")
+
+lspconfig.lua_ls.setup({
+  capabilities = vim.lsp.protocol.make_client_capabilities(),
 })
 ```
-
-`name` identifies the instance, which will be joined on `vim.lsp.start`, rather than starting a new instance.
-
-`root_dir` searches up the filesystem from the open buffer until nvim-tree's [.luarc.json](https://github.com/nvim-tree/nvim-tree.lua/blob/master/.luarc.json) is found.
 
 ## Formatting
 
@@ -80,26 +77,29 @@ end
 vim.keymap.set("n", "<leader>f", format, { desc = "format" })
 ```
 
-## `neovim/nvim-lspconfig` Plugin
+## Completion Engine
 
-[neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) is the "official" lsp manager.
+See @alex-courtis lsp configuration with some "sensible defaults" and integration with the [hrsh7th/nvim-cmp](https://github.com/hrsh7th/nvim-cmp) completion engine: [lsp.lua](https://github.com/alex-courtis/arch/blob/f834ea9384c425c60548c4e0176f7f84fab06811/config/nvim/lua/amc/plugins/lsp.lua), [cmp.lua](https://github.com/alex-courtis/arch/blob/f834ea9384c425c60548c4e0176f7f84fab06811/config/nvim/lua/amc/plugins/cmp.lua)
 
-See [luals quickstart config](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md#lua_ls)
+## Alternative Setup: Native neovim Configuration
 
-This automatically handles the parameters in the native example above.
-
-Minimal example:
+No additional plugin required. Start `lua-language-server` via `:help vim.lsp.start` when a buffer's `&filetype` is set:
 ```lua
-local lspconfig = require("lspconfig")
-
-lspconfig.lua_ls.setup({
-  capabilities = vim.lsp.protocol.make_client_capabilities(),
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "lua",
+  callback = function()
+    vim.lsp.start {
+      name = "my-luals",
+      cmd = { "lua-language-server" },
+      root_dir = vim.fs.root(0, '.luarc.json'),
+    }
+  end,
 })
 ```
 
-### `hrsh7th/nvim-cmp` Completion Plugin
+`name` and `root_dir` identifies the instance, which will be joined on `vim.lsp.start`, rather than starting a new instance.
 
-See @alex-courtis lsp configuration with some "sensible defaults" and integration with the [hrsh7th/nvim-cmp](https://github.com/hrsh7th/nvim-cmp) completion engine: [lsp.lua](https://github.com/alex-courtis/arch/blob/f834ea9384c425c60548c4e0176f7f84fab06811/config/nvim/lua/amc/plugins/lsp.lua), [cmp.lua](https://github.com/alex-courtis/arch/blob/f834ea9384c425c60548c4e0176f7f84fab06811/config/nvim/lua/amc/plugins/cmp.lua)
+`root_dir` searches up the filesystem from the open buffer until nvim-tree's [.luarc.json](https://github.com/nvim-tree/nvim-tree.lua/blob/master/.luarc.json) is found.
 
 # Debug Logging
 
