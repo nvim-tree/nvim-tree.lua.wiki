@@ -8,10 +8,11 @@ Recommended
 
 * `nvim-tree/nvim-web-devicons` file icons 
 
-[Extensions](./Extension-Plugins)
+Optional
 
-* `antosha417/nvim-lsp-file-operations` LSP file operation handling
-* `echasnovski/mini.base16` base16 colours
+* [Integrations](./Integrations-And-Extension-Plugins#integrations)
+* [Extension Plugins](./Integrations-And-Extension-Plugins#extension-plugins)
+* [Color Schemes](./Integrations-And-Extension-Plugins#color-schemes)
 
 ## Neovim Plugin Manager
 
