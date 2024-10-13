@@ -10,7 +10,7 @@ You can create many e.g. `foo/bar/baz` to create directories `foo` and `bar` con
 
 Your color or highlight plugin may have a specific nvim-tree configuration.
 
-See [Extension-Plugins: Color Schemes](./Extension-Plugins#color-schemes)
+See [Color Schemes](./Integrations-And-Extension-Plugins#color-schemes)
 
 # Why Do I See Spelling Highlights?
 
