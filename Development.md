@@ -42,8 +42,6 @@ nvim -nu /tmp/nvt-min.lua
 
 See [luals quickstart config](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md#lua_ls)
 
-This automatically handles the parameters in the native example above.
-
 Minimal example:
 ```lua
 local lspconfig = require("lspconfig")
@@ -83,7 +81,9 @@ See @alex-courtis lsp configuration with some "sensible defaults" and integratio
 
 ## Alternative Setup: Native neovim Configuration
 
-No additional plugin required. Start `lua-language-server` via `:help vim.lsp.start` when a buffer's `&filetype` is set:
+[neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) plugin not required, needs explicit setup.
+
+Start `lua-language-server` via `:help vim.lsp.start` when a buffer's `&filetype` is set:
 ```lua
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "lua",
