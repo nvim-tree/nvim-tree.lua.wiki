@@ -51,6 +51,9 @@ lspconfig.lua_ls.setup({
 })
 ```
 
+See [@alex-courtis](https://www.github.com/alex-courtis) language server setup:
+* [nvim-lspconfig](https://github.com/alex-courtis/arch/blob/1f3b7f2abbd98b6389a5a6028edd1b00cf9040e5/config/nvim/lua/amc/plugins/lsp.lua#L67)
+
 ## Formatting
 
 [EmmyLuaCodeStyle](https://github.com/CppCXY/EmmyLuaCodeStyle) is the default lua-language-server formatter. It's `CodeFormat` utility is used for CI and CLI styling.
@@ -77,7 +80,14 @@ vim.keymap.set("n", "<leader>f", format, { desc = "format" })
 
 ## Completion Engine
 
-See @alex-courtis lsp configuration with some "sensible defaults" and integration with the [hrsh7th/nvim-cmp](https://github.com/hrsh7th/nvim-cmp) completion engine: [lsp.lua](https://github.com/alex-courtis/arch/blob/f834ea9384c425c60548c4e0176f7f84fab06811/config/nvim/lua/amc/plugins/lsp.lua), [cmp.lua](https://github.com/alex-courtis/arch/blob/f834ea9384c425c60548c4e0176f7f84fab06811/config/nvim/lua/amc/plugins/cmp.lua)
+[hrsh7th/nvim-cmp](https://github.com/hrsh7th/nvim-cmp) provides completion and integrates with the language server via [hrsh7th/cmp-nvim-lsp](https://github.com/hrsh7th/cmp-nvim-lsp)
+
+Neovim 0.10+ provides snippet support, notably parameters.
+
+See [@alex-courtis](https://www.github.com/alex-courtis) language server and completion setup: `<C-space>` to complete, `<tab>` to navigate parameters:
+* [nvim-lspconfig and cmp-nvim-lsp](https://github.com/alex-courtis/arch/blob/1f3b7f2abbd98b6389a5a6028edd1b00cf9040e5/config/nvim/lua/amc/plugins/lsp.lua#L27)
+* [nvim-cmp](https://github.com/alex-courtis/arch/blob/1f3b7f2abbd98b6389a5a6028edd1b00cf9040e5/config/nvim/lua/amc/plugins/cmp.lua#L30)
+* [snippets mappings](https://github.com/alex-courtis/arch/blob/1f3b7f2abbd98b6389a5a6028edd1b00cf9040e5/config/nvim/lua/amc/init/late/map.lua#L178)
 
 ## Alternative Setup: Native neovim Configuration
 
