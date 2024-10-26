@@ -160,11 +160,34 @@ Setup may be run many times by the user and you are encouraged to test it.
 
 # OS Feature Flags
 
+OS may be tested via [utils.lua](https://github.com/nvim-tree/nvim-tree.lua/blob/master/lua/nvim-tree/utils.lua) convenience fields.
+
+## Windows
+
+Please ensure that windows specific fixes and features are behind the appropriate feature flag(s).
+
+e.g.
+
+```lua
+--- path is an executable file or directory
+---@param absolute_path string
+---@return boolean
+function M.is_executable(absolute_path)
+  if M.is_windows or M.is_wsl then
+    --- executable detection on windows is buggy and not performant hence it is disabled
+    return false
+  else
+    return vim.loop.fs_access(absolute_path, "X") or false
+  end
+```
+
+## Feature Flag Enumeration
+
 [Script](https://github.com/nvim-tree/nvim-tree.lua/issues/2467#issuecomment-1763229460) run by [various users ~2023 10](https://github.com/nvim-tree/nvim-tree.lua/issues?q=is%3Aissue+has.lua.gz) to evaluate `vim.fn.has` for all known feature flags from [src/nvim/eval/funcs.c](https://github.com/neovim/neovim/blob/a6e74c1f0a2bbf03f5b99c167b549018f4c8fb0d/src/nvim/eval/funcs.c#L3052)
 
 Notable:
 
-## Linux
+### Linux
 
 ```
 linux=1
@@ -178,7 +201,7 @@ win64=0
 wsl=0
 ```
 
-## WSL
+### WSL
 
 ```
 linux=1
@@ -192,7 +215,7 @@ win64=0
 wsl=1
 ```
 
-## PowerShell
+### PowerShell
 
 ```
 linux=0
@@ -208,7 +231,7 @@ wsl=0
 
 nvim-qt also: `gui_running=1`
 
-## macOS
+### macOS
 
 ```
 linux=0
@@ -222,11 +245,11 @@ win64=0
 wsl=0
 ```
 
-## Cygwin
+### Cygwin
 
 Unknown
 
-## msys2
+### msys2
 
 ```
 linux=0
