@@ -1338,3 +1338,37 @@ local function nvim_tree_on_attach(bufnr)
     vim.keymap.set('n', '-',              change_root_to_parent, opts('Up'))
 end
 ```
+
+# Format the root folder name to uppercase
+
+[@Krystof2so](https://github.com/Krystof2so)
+
+### In `~/.config/nvim/lua/plugins/spec_functions/nvim_tree-functions.lua`:
+```lua
+local M = {} 
+local tree_api = require("nvim-tree.api") 
+
+-- *********************************************
+-- * Format the root folder name to uppercase *
+-- *********************************************
+M.format_root_folder = function(path)
+  -- Get the last component of the path (the folder name)
+  local folder_name = vim.fn.fnamemodify(path, ":t") 
+  
+  -- Convert the folder name to uppercase and return it
+  return string.upper(folder_name)
+end
+
+return M  
+```
+
+### In `~/.config/nvim/lua/plugins/nvim-tree.lua` :
+```lua
+local nvim_tree_functions = require('plugins.spec_functions.nvim_tree_functions')
+nv_tree = require("nvim-tree")
+
+
+nv_tree.setup({
+    renderer = { root_folder_label = nvim_tree_functions.format_root_folder, },
+})
+```
