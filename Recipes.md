@@ -1372,3 +1372,83 @@ nv_tree.setup({
     renderer = { root_folder_label = nvim_tree_functions.format_root_folder, },
 })
 ```
+
+# Basic ARIA navigation (arrows and Vim keys)
+
+[@the-citto](https://www.github.com/the-citto)
+
+Set up for navigation with arrows (or `h`, `j`, `k`, `l`) and Enter, as found in several systems - turns out it has a name: 
+[ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/treeitem_role#keyboard_interactions)
+
+<table>
+    <tr>
+      <td><kbd>Right arrow</kbd></td>
+      <td>
+        <ul>
+          <li>When focus is on a closed node, opens the node; focus does not move.</li>
+          <li><s>When focus is on an open node, moves focus to the first child node.</s></li>
+          <li>When focus is on an end node (a tree item with no children), does nothing.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td><kbd>Left arrow</kbd></td>
+      <td>
+        <ul>
+          <li>When focus is on an open node, closes the node.</li>
+          <li>When focus is on a child node that is also either an end node or a closed node, moves focus to its parent node.</li>
+          <li>When focus is on a closed tree, does nothing.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td><kbd>Down Arrow</kbd></td>
+      <td>Moves focus to the next node that is focusable without opening or closing a node.</td>
+    </tr>
+    <tr>
+      <td><kbd>Up Arrow</kbd></td>
+      <td>Moves focus to the previous node that is focusable without opening or closing a node.</td>
+    </tr>
+    <tr>
+      <td><kbd>Enter</kbd></td>
+      <td>Performs the default action of the currently focused node. For parent nodes, it opens or closes the node. In single-select trees, if the node has no children, selects the current node if not already selected (which is the default action).</td>
+    </tr>
+</table>
+
+Up/k, Down/j, and Enter are already nvim-tree defaults; right/l from open node to first child is not implemented here (struck-through in the table above)
+
+```lua
+local api = require("nvim-tree.api")
+require"nvim-tree".setup {
+    on_attach = function (bufnr)
+        local opts = { buffer = bufnr }
+        api.config.mappings.default_on_attach(bufnr)
+        -- function for left to assign to keybindings
+        local lefty = function ()
+            local node_at_cursor = api.tree.get_node_under_cursor()
+            -- if it's a node and it's open, close
+            if node_at_cursor.nodes and node_at_cursor.open then
+                api.node.open.edit()
+            -- else left jumps up to parent
+            else
+                api.node.navigate.parent()
+            end
+        end
+        -- function for right to assign to keybindings
+        local righty = function ()
+            local node_at_cursor = api.tree.get_node_under_cursor()
+            -- if it's a closed node, open it
+            if node_at_cursor.nodes and not node_at_cursor.open then
+                api.node.open.edit()
+            end
+        end
+        vim.keymap.set("n", "h", lefty , opts )
+        vim.keymap.set("n", "<Left>", lefty , opts )
+        vim.keymap.set("n", "<Right>", righty , opts )
+        vim.keymap.set("n", "l", righty , opts )
+    end,
+
+    -- actions, view, etc.
+}
+```
+
