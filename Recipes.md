@@ -1343,7 +1343,7 @@ end
 
 [@Krystof2so](https://github.com/Krystof2so)
 
-### In `~/.config/nvim/lua/plugins/spec_functions/nvim_tree-functions.lua`:
+In `~/.config/nvim/lua/plugins/spec_functions/nvim_tree-functions.lua`:
 ```lua
 local M = {} 
 local tree_api = require("nvim-tree.api") 
@@ -1362,7 +1362,7 @@ end
 return M  
 ```
 
-### In `~/.config/nvim/lua/plugins/nvim-tree.lua` :
+In `~/.config/nvim/lua/plugins/nvim-tree.lua` :
 ```lua
 local nvim_tree_functions = require('plugins.spec_functions.nvim_tree_functions')
 nv_tree = require("nvim-tree")
