@@ -74,6 +74,7 @@ Lazy loading can be problematic due to the somewhat nondeterministic startup ord
 
 If you cannot use the required version of nvim-tree you may use an older version via tag:
 
+* `compat-nvim-0.8`
 * `compat-nvim-0.7`
 * `compat-nvim-0.6`
 
