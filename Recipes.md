@@ -1,3 +1,11 @@
+# Caution: API and Internal Modules
+
+Module `nvim-tree.api` is public API that will not change in a breaking manner and can be relied on.
+
+Other modules such as `nvim-tree.view` are internal and will change without notice.
+
+Please raise a [feature request](https://github.com/nvim-tree/nvim-tree.lua/issues/new?assignees=&labels=feature+request&projects=&template=feature_request.md&title=) to add API that you may need.
+
 # h, j, k, l Style Navigation And Editing
 
 [@eddiebergman](https://www.github.com/eddiebergman)
