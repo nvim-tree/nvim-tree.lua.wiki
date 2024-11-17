@@ -8,11 +8,21 @@ Behaviour at startup is also a quite personal choice, with no means to provide m
 
 Hence we now leave it to you, the power user, to configure your startup behaviour.
 
-Open-on-startup was handled via the deprecated options: `open_on_setup`, `open_on_setup_file`, `ignore_ft_on_setup` and `ignore_buffer_on_setup`. Please remove those options from your configuration.
-
 Please open a [Discussion](https://github.com/nvim-tree/nvim-tree.lua/discussions) if you have any questions, issues or concerns.
 
 Additional Recipes would be gratefully appreciated - please edit this page!
+
+# netrw Hijacking
+
+By default, [netrw](https://neovim.io/doc/user/pi_netrw.html) is replaced by nvim-tree when opening a directory.
+
+netrw may still interfere with your startup behaviour. It's recommended to completely disable netrw, see `:help nvim-tree-netrw`
+
+```lua
+-- start of your init.lua
+vim.g.loaded_netrw       = 1
+vim.g.loaded_netrwPlugin = 1
+```
 
 # Recipes
 
@@ -162,121 +172,3 @@ A directory:
 A [No Name] new:
 
 `data.file == "" and vim.bo[data.buf].buftype == ""`
-
-# Legacy Migration 2023-04-11
-
-These removed options defined behaviour to open nvim-tree when setup was called.
-
-```help
-*nvim-tree.open_on_setup*
-Will automatically open the tree when running setup if startup buffer is
-a directory, is empty or is unnamed. nvim-tree window will be focused.
-  Type: `boolean`, Default: `false`
-
-*nvim-tree.open_on_setup_file*
-Will automatically open the tree when running setup if startup buffer is a file.
-File window will be focused.
-File will be found if update_focused_file is enabled.
-  Type: `boolean`, Default: `false`
-
-*nvim-tree.ignore_buffer_on_setup*
-Will ignore the buffer, when deciding to open the tree on setup.
-  Type: `boolean`, Default: `false`
-
-*nvim-tree.ignore_ft_on_setup*
-List of filetypes that will prevent `open_on_setup` to open.
-You can use this option if you don't want the tree to open
-in some scenarios (eg using vim startify).
-  Type: {string}, Default: `{}`
-```
-
-Following are some recipes you can drop-in to replicate these options.
-
-## open_on_setup
-
-```lua
-local function open_nvim_tree(data)
-
-  -- buffer is a [No Name]
-  local no_name = data.file == "" and vim.bo[data.buf].buftype == ""
-
-  -- buffer is a directory
-  local directory = vim.fn.isdirectory(data.file) == 1
-
-  if not no_name and not directory then
-    return
-  end
-
-  -- change to the directory
-  if directory then
-    vim.cmd.cd(data.file)
-  end
-
-  -- open the tree
-  require("nvim-tree.api").tree.open()
-end
-```
-
-## open_on_setup_file
-
-```lua
-local function open_nvim_tree(data)
-
-  -- buffer is a real file on the disk
-  local real_file = vim.fn.filereadable(data.file) == 1
-
-  -- buffer is a [No Name]
-  local no_name = data.file == "" and vim.bo[data.buf].buftype == ""
-
-  -- only files please
-  if not real_file and not no_name then
-    return
-  end
-
-  -- open the tree but don't focus it
-  require("nvim-tree.api").tree.toggle({ focus = false })
-end
-```
-
-## open_on_setup_file and ignore_ft_on_setup
-
-```lua
-local function open_nvim_tree(data)
-  local IGNORED_FT = {
-    "gitcommit",
-  }
-
-  -- buffer is a real file on the disk
-  local real_file = vim.fn.filereadable(data.file) == 1
-
-  -- buffer is a [No Name]
-  local no_name = data.file == "" and vim.bo[data.buf].buftype == ""
-
-  -- &ft
-  local filetype = vim.bo[data.buf].ft
-
-  -- only files please
-  if not real_file and not no_name then
-    return
-  end
-
-  -- skip ignored filetypes
-  if vim.tbl_contains(IGNORED_FT, filetype) then
-    return
-  end
-
-  -- open the tree but don't focus it
-  require("nvim-tree.api").tree.toggle({ focus = false })
-end
-```
-
-## open_on_setup.* and ignore_buffer_on_setup
-
-```lua
-local function open_nvim_tree()
-
-    -- always open the tree
-    require("nvim-tree.api").tree.open()
-end
-```
-
