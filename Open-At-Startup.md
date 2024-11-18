@@ -118,6 +118,27 @@ local function open_nvim_tree(data)
 end
 ```
 
+## Open Nvim-tree in Regular Size
+
+By default, nvim-tree occupies the whole window when opened at startup for directories. But this behavior might not intended by some users. To open nvim-tree in regular size, set the following lines in the config file:
+
+```lua
+hijack_directories = {
+	enable = false,
+	auto_open = false,
+},
+```
+
+Then use above recipies to open nvim-tree at startup.
+
+**NOTE**: If nvim-tree is opened in current window, it will always occupy the whole window regardless of the above config. So always open it in new window. To open nvim-tree in new window, call the `open()` function with a table which has the `current_window` key set to `false`:
+
+```lua
+require("nvim-tree.api").tree.open({
+    current_window = false,
+})
+```
+
 # Useful API
 
 Useful API for startup. See `:help nvim-tree-api` for full details.
