@@ -6,6 +6,9 @@ See [_meta/api_decorator.lua](https://github.com/nvim-tree/nvim-tree.lua/blob/ma
 See [_meta/api.lua](https://github.com/nvim-tree/nvim-tree.lua/blob/master/lua/nvim-tree/_meta/api.lua) for `nvim_tree.api.Node` classes documentation.
 
 # Quickfix Decorator
+
+[@b0o](https://www.github.com/b0o)
+
 Highlights files which are in your quickfix list.
 ![2024-12-01_17-39-39_region](https://github.com/user-attachments/assets/bb552b3f-414d-4d5d-9b9e-da85df4959b2)
 
