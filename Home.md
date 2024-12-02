@@ -2,7 +2,7 @@ Additions and changes are most gratefully appreciated. This wiki may be directly
 
 Show off your setup in [Showcases](./Showcases)
 
-Add [Tips](./Tips) and [Recipes](./Recipes) to share your productivity with others.
+Add [Tips](./Tips), [Recipes](./Recipes) and [Decorators](./Decorators) to share your productivity with others.
 
 Please credit yourself when adding:
 `[@username](https://www.github.com/username)`
