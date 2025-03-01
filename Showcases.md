@@ -41,3 +41,8 @@ Source: [nvim-tree.lua](https://github.com/alex-courtis/arch/blob/b5f24e0e7b6554
 ### [@ZeddNyx](https://github.com/Zeddnyx/znvim)
 Float and simply ui with gruvbox theme
 ![preview](https://imgur.com/6D6z71P.png)
+
+### [@cpea2506](https://github.com/cpea2506)
+A simple floating window on the right. Source: [nvimtree.lua](https://github.com/cpea2506/nvim/blob/main/lua/pea/plugins/nvimtree.lua)
+
+<img width="1424" alt="Screenshot 2025-03-02 at 00 24 32" src="https://github.com/user-attachments/assets/82987963-2b83-42ba-86c6-11b879f45e05" />
