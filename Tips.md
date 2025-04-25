@@ -38,7 +38,7 @@ Windows terminal uses `ctrl-v` for paste which conflicts with the default mappin
 
 Go to Windows Terminal Settings -> Actions and then change the mapping for paste from `ctrl-v` to `ctrl-shift-v`.
 
-# Open finder for selected file on MacOS
+# Open finder for selected file at MacOS
 
 By default for file, not directory, `open` command at MacOS use **TextEditor**, not **Finder**. To open file at **Finder** set `system_open` to command `open` with option `-R`:
 
