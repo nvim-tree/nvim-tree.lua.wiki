@@ -55,3 +55,19 @@ From `man open`:
 ```
  -R  Reveals the file(s) in the Finder instead of opening them.
 ```
+
+According [answer](https://github.com/nvim-tree/nvim-tree.lua/discussions/3112#discussioncomment-12952677), to setup for different OS use next config:
+
+```lua
+  ---
+  },
+  system_open =
+    -- identify OS and set OS-specific cmd with args
+    vim.fn.has("mac") == 1
+    and {
+      cmd = "open",
+      args = { "-R" },
+    }
+    or nil,
+  ---
+```
