@@ -2,6 +2,12 @@ Examples of user's setups.
 
 Please add your own, along with a link to the source containing your `require("nvim-tree").setup`
 
+### [@Lutalli](https://github.com/lutalli)
+
+[Source code](https://github.com/lutalli/code-snippet-garage/blob/main/nvim/nvim-tree-config.lua)
+
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/f117f5fd-1273-4e0a-9455-d66e61acdbb7" />
+
 ### [@kyazdani42](https://www.github.com/kyazdani42)
 
 ![alt text](https://user-images.githubusercontent.com/17254073/195207043-e1829a8b-7e73-4f7a-97b2-f65dc31387ce.png "kyazdani42 tree")
