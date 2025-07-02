@@ -6,7 +6,7 @@ Please add your own, along with a link to the source containing your `require("n
 
 [Source code](https://github.com/lutalli/code-snippet-garage/blob/main/nvim/nvim-tree-config.lua)
 
-<img width="1440" alt="image" src="https://github.com/user-attachments/assets/65433e5f-56b3-4c82-85a9-0663584d8359" />
+<img width="1440" alt="image" src="https://github.com/user-attachments/assets/187a1e61-f572-463f-96b3-50aaf5887ba3" />
 
 ### [@kyazdani42](https://www.github.com/kyazdani42)
 
