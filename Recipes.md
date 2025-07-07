@@ -244,19 +244,20 @@ require('nvim-tree').setup({
 
 If you want to automatically resize the floating window when neovim's window size changes, add this to your config:
 ```lua
-local tree_api = require("nvim-tree")
-local tree_view = require("nvim-tree.view")
+local api = require("nvim-tree.api")
 
 vim.api.nvim_create_augroup("NvimTreeResize", {
   clear = true,
 })
 
-vim.api.nvim_create_autocmd({ "VimResized" }, {
+vim.api.nvim_create_autocmd({ "VimResized", "WinResized" }, {
   group = "NvimTreeResize",
   callback = function()
-    if tree_view.is_visible() then
-      tree_view.close()
-      tree_api.open()
+    -- Get the nvim-tree window ID
+    local winid = api.tree.winid()
+    if (winid) then
+      api.tree.toggle()
+      api.tree.toggle()
     end
   end
 })
@@ -1241,7 +1242,6 @@ require('nvim-tree').setup({
   },
 })
 
-local view = require('nvim-tree.view')
 local api = require('nvim-tree.api')
 local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
@@ -1252,9 +1252,9 @@ autocmd('WinResized', {
   group = 'save_nvim_tree_width',
   pattern = '*',
   callback = function()
-    local filetree_winnr = view.get_winnr()
-    if filetree_winnr ~= nil and vim.tbl_contains(vim.v.event['windows'], filetree_winnr) then
-      vim.t['filetree_width'] = vim.api.nvim_win_get_width(filetree_winnr)
+    local winid = api.tree.winid()
+    if winid ~= nil and vim.tbl_contains(vim.v.event['windows'], winid) then
+      vim.t['filetree_width'] = vim.api.nvim_win_get_width(winid)
     end
   end,
 })
@@ -1262,10 +1262,12 @@ autocmd('WinResized', {
 -- restore window size when openning nvim-tree
 api.events.subscribe(api.events.Event.TreeOpen, function()
   if vim.t['filetree_width'] ~= nil then
-    view.resize(vim.t['filetree_width'])
+    local winid = api.tree.winid()
+    vim.api.nvim_win_set_width(winid, vim.t['filetree_width']) 
   end
 end)
 
+-- Focus file in nvim-tree with <leader>e
 vim.keymap.set('n', '<leader>e', function()
   api.tree.find_file({ open = true, focus = true })
 end)
