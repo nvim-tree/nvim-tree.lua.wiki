@@ -256,8 +256,7 @@ vim.api.nvim_create_autocmd({ "VimResized", "WinResized" }, {
     -- Get the nvim-tree window ID
     local winid = api.tree.winid()
     if (winid) then
-      api.tree.toggle()
-      api.tree.toggle()
+      api.tree.reload()
     end
   end
 })
