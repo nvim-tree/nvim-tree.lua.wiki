@@ -4,7 +4,7 @@ Please add your own, along with a link to the source containing your `require("n
 
 ### [@Lutalli](https://github.com/lutalli)
 
-[Source code](https://github.com/lutalli/code-snippet-garage/blob/main/nvim/nvim-tree-config.lua)
+[Source code](https://github.com/lutalli/garage/blob/main/nvim/nvim-tree-config.lua)
 
 <img width="1440" alt="image" src="https://github.com/user-attachments/assets/187a1e61-f572-463f-96b3-50aaf5887ba3" />
 
