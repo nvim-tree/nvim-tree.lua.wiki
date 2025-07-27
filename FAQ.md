@@ -12,6 +12,24 @@ Your color or highlight plugin may have a specific nvim-tree configuration.
 
 See [Color Schemes](./Integrations-And-Extension-Plugins#color-schemes)
 
+# Customisations Have Broken After An Update
+
+Please ensure that your customisations all go through the public API, including:
+
+`:help nvim-tree-api`
+
+`:help nvim-tree-mappings` for `on_attach`
+
+`:help nvim-tree-events`
+
+`:help nvim-tree-decorators`
+
+## Example: nvim-tree.view
+
+Internal API `nvim-tree.view` will break as it is subject to change without notice, undergoing significant refactoring and rewriting at time of writing: 2025 07
+
+See `:help nvim-tree-api.tree` for public API for window and buffer related functionality.
+
 # Why Do I See Spelling Highlights?
 
 The following highlight groups use the standard `Spell*` highlight groups when highlighting files:
