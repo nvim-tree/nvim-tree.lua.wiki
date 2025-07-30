@@ -524,7 +524,8 @@ The NERDTree way of copying files works like this:
 Below the `copy_file_to` function is bound to `c`, if you wish to use it in additional to the existing `c` function, you will have to map it to some other hotkey
 
 ```lua
-local function copy_file_to(node)
+local function copy_file_to()
+    local node = api.tree.get_node_under_cursor()
     local file_src = node['absolute_path']
     -- The args of input are {prompt}, {default}, {completion}
     -- Read in the new file path using the existing file's path as the baseline.
