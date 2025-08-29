@@ -18,6 +18,14 @@ Optional
 
 Please add your preferred plugin manager.
 
+### (NeoVim 0.12 Nightly) [vim.pack](https://neovim.io/doc/user/pack.html#vim.pack)
+```lua
+vim.pack.add({
+    { src = 'https://github.com/nvim-lua/plenary.nvim' },
+    { src = 'https://github.com/nvim-telescope/telescope.nvim' }, -- optional
+})
+```
+
 ### [packer](https://github.com/wbthomason/packer.nvim)
 
 ```lua
