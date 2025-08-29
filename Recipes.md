@@ -535,7 +535,7 @@ Going up a dir is bound to `-` by default in nvim-tree which is identical to vin
         -- default mappings
         api.config.mappings.default_on_attach(bufnr)
 
-        -- custom mappings - Meta / Alt is the main modifier for nvim-tree
+        -- custom mappings
         local map = vim.keymap.set
 
         map("n", "<M-c>", function()
