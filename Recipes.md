@@ -555,8 +555,6 @@ Going up a dir is bound to `-` by default in nvim-tree which is identical to vin
           end)
         end, opts("Copy File To"))
 
-
-
         map("n", "<M-x>", function()
           local file_src = api.tree.get_node_under_cursor()["absolute_path"]
           local input_opts = { prompt = "Move to ", default = file_src, completion = "file" }
