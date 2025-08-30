@@ -119,7 +119,7 @@ local actions = require'telescope.actions'
 local action_state = require'telescope.actions.state'
 local M = {}
 
-local view_selection = function(prompt_bufnr, map)
+local view_selection = function(prompt_bufnr)
   actions.select_default:replace(function()
     actions.close(prompt_bufnr)
     local selection = action_state.get_selected_entry()
@@ -127,7 +127,8 @@ local view_selection = function(prompt_bufnr, map)
     if (filename == nil) then
       filename = selection[1]
     end
-    openfile.fn('preview', filename)
+    api.tree.find_file(filename, { open = true, focus = true, })
+    api.node.open.preview()
   end)
   return true
 end
@@ -146,11 +147,7 @@ function M.launch_telescope(func_name, opts)
     return
   end
   local node = api.tree.get_node_under_cursor()
-  local is_folder = node.fs_stat and node.fs_stat.type == 'directory' or false
-  local basedir = is_folder and node.absolute_path or vim.fn.fnamemodify(node.absolute_path, ":h")
-  if (node.name == '..' and TreeExplorer ~= nil) then
-    basedir = TreeExplorer.cwd
-  end
+  local basedir = node.type == "directory" and node.absolute_path or vim.fn.fnamemodify(node.absolute_path, ":h")
   opts = opts or {}
   opts.cwd = basedir
   opts.search_dirs = { basedir }
