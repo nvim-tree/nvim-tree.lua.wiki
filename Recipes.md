@@ -561,38 +561,6 @@ Going up a dir is bound to `-` by default in nvim-tree which is identical to vin
 
 ```
 
-
-# NERDTree Style Copy File To
-
-[@mangelozzi nvim-tree config](https://github.com/mangelozzi/dotfiles/blob/master/.config/nvim/after/plugin/nvim-tree.lua)
-
-The NERDTree way of copying files works like this:
-1. Select the node in the tree
-2. Activate copy file to
-3. Edit the path to be the destination path of the copied file, you can use file completion to to aid entering in the new path.
-4. It copies the file to the new path, and creates any parent dirs as required.
-
-Below the `copy_file_to` function is bound to `c`, if you wish to use it in additional to the existing `c` function, you will have to map it to some other hotkey
-
-```lua
-local function copy_file_to()
-    local node = api.tree.get_node_under_cursor()
-    local file_src = node['absolute_path']
-    -- The args of input are {prompt}, {default}, {completion}
-    -- Read in the new file path using the existing file's path as the baseline.
-    local file_out = vim.fn.input("COPY TO: ", file_src, "file")
-    -- Create any parent dirs as required
-    local dir = vim.fn.fnamemodify(file_out, ":h")
-    vim.fn.system { 'mkdir', '-p', dir }
-    -- Copy the file
-    vim.fn.system { 'cp', '-R', file_src, file_out }
-end
-```
-
-```lua
-vim.keymap.set('n', 'c', copy_file_to, opts('Copy File To'))
-```
-
 # Show dynamic actions popup
 [@JoseConseco](https://github.com/JoseConseco)
 
@@ -1516,7 +1484,7 @@ require"nvim-tree".setup {
 
 Following are now core nvim-tree functionality, outdated or superseded.
 
-# Silently open a new tab
+## Silently open a new tab
 
 This functionality is now available via API:
 ```lua
@@ -1535,4 +1503,37 @@ local function open_tab_silent(node)
   vim.cmd.tabprev()
 
 end
+```
+
+## NERDTree Style Copy File To
+
+Superseded by [Copy / Move File To](./Recipes#copy--move-file-to)
+
+[@mangelozzi nvim-tree config](https://github.com/mangelozzi/dotfiles/blob/master/.config/nvim/after/plugin/nvim-tree.lua)
+
+The NERDTree way of copying files works like this:
+1. Select the node in the tree
+2. Activate copy file to
+3. Edit the path to be the destination path of the copied file, you can use file completion to to aid entering in the new path.
+4. It copies the file to the new path, and creates any parent dirs as required.
+
+Below the `copy_file_to` function is bound to `c`, if you wish to use it in additional to the existing `c` function, you will have to map it to some other hotkey
+
+```lua
+local function copy_file_to()
+    local node = api.tree.get_node_under_cursor()
+    local file_src = node['absolute_path']
+    -- The args of input are {prompt}, {default}, {completion}
+    -- Read in the new file path using the existing file's path as the baseline.
+    local file_out = vim.fn.input("COPY TO: ", file_src, "file")
+    -- Create any parent dirs as required
+    local dir = vim.fn.fnamemodify(file_out, ":h")
+    vim.fn.system { 'mkdir', '-p', dir }
+    -- Copy the file
+    vim.fn.system { 'cp', '-R', file_src, file_out }
+end
+```
+
+```lua
+vim.keymap.set('n', 'c', copy_file_to, opts('Copy File To'))
 ```
