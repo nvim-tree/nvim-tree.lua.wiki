@@ -386,22 +386,6 @@ end
 vim.keymap.set('n', '<C-c>', change_root_to_global_cwd, opts('Change Root To Global CWD'))
 ```
 
-# Silently open a new tab
-
-[@TroySigx](https://github.com/TroyCode3)
-
-Sometimes, we only want to open a tab, but don't want to jump to that tab immediately.
-
-```lua
-local function open_tab_silent(node)
-  local api = require("nvim-tree.api")
-
-  api.node.open.tab(node)
-  vim.cmd.tabprev()
-
-end
-```
-
 ```lua
 vim.keymap.set('n', 'T', open_tab_silent, opts('Open Tab Silent'))
 ```
@@ -1528,3 +1512,27 @@ require"nvim-tree".setup {
 }
 ```
 
+# Archived
+
+Following are now core nvim-tree functionality, outdated or superseded.
+
+# Silently open a new tab
+
+This functionality is now available via API:
+```lua
+api.node.open.tab(node, { focus = false })
+```
+
+[@TroySigx](https://github.com/TroyCode3)
+
+Sometimes, we only want to open a tab, but don't want to jump to that tab immediately.
+
+```lua
+local function open_tab_silent(node)
+  local api = require("nvim-tree.api")
+
+  api.node.open.tab(node)
+  vim.cmd.tabprev()
+
+end
+```
