@@ -1486,10 +1486,10 @@ Following are now core nvim-tree functionality, outdated or superseded.
 
 ## Silently open a new tab
 
-This functionality is now available via API:
-```lua
-api.node.open.tab(node, { focus = false })
-```
+> This functionality is now available via API:
+> ```lua
+> api.node.open.tab(node, { focus = false })
+> ```
 
 [@TroySigx](https://github.com/TroyCode3)
 
@@ -1507,7 +1507,7 @@ end
 
 ## NERDTree Style Copy File To
 
-Superseded by [Copy / Move File To](./Recipes#copy--move-file-to)
+> Superseded by [Copy / Move File To](./Recipes#copy--move-file-to)
 
 [@mangelozzi nvim-tree config](https://github.com/mangelozzi/dotfiles/blob/master/.config/nvim/after/plugin/nvim-tree.lua)
 
