@@ -1367,40 +1367,6 @@ local function nvim_tree_on_attach(bufnr)
 end
 ```
 
-# Format the root folder name to uppercase
-
-[@Krystof2so](https://github.com/Krystof2so)
-
-In `~/.config/nvim/lua/plugins/spec_functions/nvim_tree-functions.lua`:
-```lua
-local M = {} 
-local tree_api = require("nvim-tree.api") 
-
--- *********************************************
--- * Format the root folder name to uppercase *
--- *********************************************
-M.format_root_folder = function(path)
-  -- Get the last component of the path (the folder name)
-  local folder_name = vim.fn.fnamemodify(path, ":t") 
-  
-  -- Convert the folder name to uppercase and return it
-  return string.upper(folder_name)
-end
-
-return M  
-```
-
-In `~/.config/nvim/lua/plugins/nvim-tree.lua` :
-```lua
-local nvim_tree_functions = require('plugins.spec_functions.nvim_tree_functions')
-nv_tree = require("nvim-tree")
-
-
-nv_tree.setup({
-    renderer = { root_folder_label = nvim_tree_functions.format_root_folder, },
-})
-```
-
 # Basic ARIA navigation (arrows and Vim keys)
 
 [@the-citto](https://www.github.com/the-citto)
@@ -1536,4 +1502,46 @@ end
 
 ```lua
 vim.keymap.set('n', 'c', copy_file_to, opts('Copy File To'))
+```
+
+## Format the root folder name to uppercase
+
+> This may be achieved directly via setup option `:help nvim-tree.renderer.root_folder_label` e.g.
+>
+> ```lua
+> root_folder_label = function(path)
+>   return string.upper(vim.fn.fnamemodify(path, ":t"))
+> end
+> ```
+
+[@Krystof2so](https://github.com/Krystof2so)
+
+In `~/.config/nvim/lua/plugins/spec_functions/nvim_tree-functions.lua`:
+```lua
+local M = {} 
+local tree_api = require("nvim-tree.api") 
+
+-- *********************************************
+-- * Format the root folder name to uppercase *
+-- *********************************************
+M.format_root_folder = function(path)
+  -- Get the last component of the path (the folder name)
+  local folder_name = vim.fn.fnamemodify(path, ":t") 
+  
+  -- Convert the folder name to uppercase and return it
+  return string.upper(folder_name)
+end
+
+return M  
+```
+
+In `~/.config/nvim/lua/plugins/nvim-tree.lua` :
+```lua
+local nvim_tree_functions = require('plugins.spec_functions.nvim_tree_functions')
+nv_tree = require("nvim-tree")
+
+
+nv_tree.setup({
+    renderer = { root_folder_label = nvim_tree_functions.format_root_folder, },
+})
 ```
