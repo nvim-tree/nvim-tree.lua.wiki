@@ -114,7 +114,6 @@ File named 'treeutils.lua'
 
 ```lua
 local api = require("nvim-tree.api")
-local openfile = require'nvim-tree.actions.node.open-file'
 local actions = require'telescope.actions'
 local action_state = require'telescope.actions.state'
 local M = {}
