@@ -2,6 +2,8 @@
 
 [Fork](https://github.com/nvim-tree/nvim-tree.lua/fork) this repo and read through [CONTRIBUTING.md](https://github.com/nvim-tree/nvim-tree.lua/blob/master/CONTRIBUTING.md)
 
+If you're new to Nvim lua programming, take a look at [Neovim Plugins Challenges](https://github.com/uanela/nvim-plugin-challenges) (thanks [@uanela](https://github.com/uanela)) for some excercises to get you started on a variety of APIs, options and use cases.
+
 # Clean Room
 
 It is strongly advised to develop in a "clean room" using the minimal configuration, so that your plugins and other customisations don't interfere with nvim-tree.
