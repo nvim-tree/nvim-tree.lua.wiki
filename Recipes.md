@@ -1,3 +1,8 @@
+Please add your Recipes to share your productivity with others.
+
+Don't forget to credit yourself when adding:
+`[@username](https://www.github.com/username)`
+
 # Caution: API and Internal Modules
 
 Module `nvim-tree.api` is public API that will not change in a breaking manner and can be relied on.
