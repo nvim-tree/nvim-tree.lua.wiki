@@ -21,7 +21,7 @@ Please add your preferred plugin manager.
 ### [vim.pack](https://neovim.io/doc/user/pack.html#vim.pack) - Neovim 0.12+ Native Plugin Manager - Preferred
 ```lua
 vim.pack.add({
-  { src = 'https://github.com/nvim-tree/nvim-web-devicons' }, -- optioinal
+  { src = 'https://github.com/nvim-tree/nvim-web-devicons' }, -- optional
   { src = 'https://github.com/nvim-tree/nvim-tree.lua' },
 })
 
