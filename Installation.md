@@ -27,17 +27,6 @@ vim.pack.add({
 
 ```
 
-### [packer](https://github.com/wbthomason/packer.nvim)
-
-```lua
-use {
-  'nvim-tree/nvim-tree.lua',
-  requires = {
-    'nvim-tree/nvim-web-devicons', -- optional
-  },
-}
-```
-
 ### [vim-plug](https://github.com/junegunn/vim-plug)
 
 ```vim
