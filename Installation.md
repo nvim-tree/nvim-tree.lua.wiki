@@ -16,8 +16,6 @@ Optional
 
 ## Neovim Plugin Manager
 
-Please add your preferred plugin manager.
-
 ### [vim.pack](https://neovim.io/doc/user/pack.html#vim.pack) - Neovim 0.12+ Native Plugin Manager - Preferred
 ```lua
 vim.pack.add({
@@ -25,30 +23,6 @@ vim.pack.add({
   { src = 'https://github.com/nvim-tree/nvim-tree.lua' },
 })
 
-```
-
-### [vim-plug](https://github.com/junegunn/vim-plug)
-
-```vim
-Plug 'nvim-tree/nvim-web-devicons' " optional
-Plug 'nvim-tree/nvim-tree.lua'
-```
-
-### [lazy](https://github.com/folke/lazy.nvim.git)
-
-Importing file below or directory it is contained on lazy setup.
-```lua
-return {
-  "nvim-tree/nvim-tree.lua",
-  version = "*",
-  lazy = false,
-  dependencies = {
-    "nvim-tree/nvim-web-devicons",
-  },
-  config = function()
-    require("nvim-tree").setup {}
-  end,
-}
 ```
 
 ## Operating System Package
